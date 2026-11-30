@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>羊排麵🇯🇵｜2026 仙台 6天5夜冬旅</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            cream: '#FAF7F2',
+            warmwhite: '#FFFEFC',
+            paper: '#F4EFE6',
+            indigoDeep: {
+              DEFAULT: '#1E3A5F',
+              light: '#2B4E7C',
+              dark: '#142944'
+            },
+            vermilion: {
+              DEFAULT: '#D95D39',
+              soft: '#FDEEE9'
+            },
+            goldBadge: {
+              DEFAULT: '#D4A017',
+              soft: '#FDF6DE'
+            }
+          },
+          boxShadow: {
+            shell: '0 24px 64px -16px rgba(30, 58, 95, 0.16)',
+            card: '0 2px 10px -2px rgba(30, 58, 95, 0.06)',
+            nav: '0 -4px 20px -2px rgba(30, 58, 95, 0.07)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #EAE5DC;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideUp 0.2s ease-out forwards;
+    }
+
+    .pb-safe {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .nav-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-100 selection:text-amber-900">
+
+  <!-- Mobile-First App Shell (max-width 480px) -->
+  <div id="app-shell" class="mx-auto min-h-screen w-full max-w-[480px] bg-cream sm:my-4 sm:min-h-[calc(100vh-2rem)] sm:rounded-[2rem] sm:shadow-shell sm:border sm:border-stone-200/90 relative flex flex-col overflow-x-clip">
+
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-indigoDeep text-white px-5 pt-4 pb-3.5 sm:rounded-t-[2rem] shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h1 class="text-xl font-extrabold tracking-tight leading-tight flex items-center gap-2">
+            <span>羊排麵🇯🇵</span>
+            <span class="text-[10px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded-full">3人冬旅</span>
+          </h1>
+          <p class="text-[11px] font-medium text-slate-300 mt-0.5 truncate">
+            2026 仙台 6天5夜冬季三人行 · 12/1–12/6
+          </p>
+        </div>
+        <div class="flex-shrink-0">
+          <div class="inline-flex items-center gap-1 bg-white/10 border border-white/15 px-2.5 py-1 rounded-full text-[11px] font-semibold text-amber-300">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            <span id="header-progress-text">0/0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View -->
+    <main id="main-content" class="flex-1 pb-safe">
+      <!-- Rendered dynamically by JS -->
+    </main>
+
+    <!-- Fixed Bottom 4-Tab Navigation Bar -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-warmwhite/95 backdrop-blur-md border-t border-stone-200/90 shadow-nav sm:rounded-b-[2rem] nav-safe">
+      <div class="grid grid-cols-4 h-16 px-2">
+        <button type="button" onclick="switchTab('itinerary')" id="nav-itinerary" class="nav-btn flex flex-col items-center justify-center gap-1 rounded-xl transition-colors text-indigoDeep">
+          <i data-lucide="calendar-days" class="w-5 h-5"></i>
+          <span class="text-[11px] font-bold">行程</span>
+        </button>
+        <button type="button" onclick="switchTab('food')" id="nav-food" class="nav-btn flex flex-col items-center justify-center gap-1 rounded-xl transition-colors text-slate-400">
+          <i data-lucide="utensils" class="w-5 h-5"></i>
+          <span class="text-[11px] font-medium">美食</span>
+        </button>
+        <button type="button" onclick="switchTab('split')" id="nav-split" class="nav-btn flex flex-col items-center justify-center gap-1 rounded-xl transition-colors text-slate-400">
+          <i data-lucide="wallet" class="w-5 h-5"></i>
+          <span class="text-[11px] font-medium">分帳</span>
+        </button>
+        <button type="button" onclick="switchTab('info')" id="nav-info" class="nav-btn flex flex-col items-center justify-center gap-1 rounded-xl transition-colors text-slate-400">
+          <i data-lucide="info" class="w-5 h-5"></i>
+          <span class="text-[11px] font-medium">資訊</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Custom Toast Message (No alert()/confirm()) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+      <div class="bg-indigoDeep-dark/95 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-white/10 whitespace-nowrap">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400"></i>
+        <span id="toast-message">已完成</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STORAGE KEYS & SAFE UTILITIES
+    // =========================================================================
+
+    const STORAGE_KEYS = {
+      VISITED: 'ypm_sendai_visited_v3',
+      CUSTOM_FOODS: 'ypm_sendai_custom_foods_v3',
+      EXPENSES: 'ypm_sendai_expenses_v3',
+      TRAVELERS: 'ypm_sendai_travelers_v3',
+      RATE: 'ypm_sendai_rate_v3',
+      CHECKLIST: 'ypm_sendai_checklist_v3'
+    };
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        if (raw === null || raw === undefined) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed !== null && parsed !== undefined ? parsed : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        // Ignore storage quota or private-mode errors gracefully
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str === null || str === undefined ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getMapUrl(query) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query || '仙台');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toastEl = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!toastEl || !msgEl) return;
+      msgEl.textContent = message;
+      toastEl.classList.remove('opacity-0', '-translate-y-2');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', '-translate-y-2');
+      }, 2200);
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg || '已複製到剪貼簿');
+      } catch (err) {
+        showToast('無法自動複製，請手動選取');
+      }
+    }
+
+    // =========================================================================
+    // 2. WEATHER CONFIG & OPEN-METEO API
+    // =========================================================================
+
+    const WEATHER_LOCATIONS = {
+      sendai: { key: 'sendai', name: '仙台市', shortName: '仙台市', lat: 38.2682, lon: 140.8694 },
+      matsushima: { key: 'matsushima', name: '鹽釜・松島', shortName: '鹽釜・松島', lat: 38.3144, lon: 141.0220 },
+      yamadera: { key: 'yamadera', name: '山寺', shortName: '山寺', lat: 38.3125, lon: 140.4375 }
+    };
+
+    const DAY_TO_WEATHER_LOC = {
+      1: 'sendai',
+      2: 'sendai',
+      3: 'matsushima',
+      4: 'sendai',
+      5: 'yamadera',
+      6: 'sendai'
+    };
+
+    function getWmoInfo(code) {
+      const c = Number(code);
+      if (c === 0) return { label: '晴朗無雲', emoji: '☀️' };
+      if (c === 1) return { label: '大致晴朗', emoji: '🌤️' };
+      if (c === 2) return { label: '多雲時晴', emoji: '⛅' };
+      if (c === 3) return { label: '陰天多雲', emoji: '☁️' };
+      if (c === 45 || c === 48) return { label: '有霧', emoji: '🌫️' };
+      if (c >= 51 && c <= 57) return { label: '毛毛細雨', emoji: '🌦️' };
+      if (c >= 61 && c <= 65) return { label: '降雨', emoji: '🌧️' };
+      if (c === 66 || c === 67) return { label: '凍雨', emoji: '🌨️' };
+      if (c >= 71 && c <= 77) return { label: '降雪', emoji: '❄️' };
+      if (c >= 80 && c <= 82) return { label: '短暫陣雨', emoji: '🌦️' };
+      if (c === 85 || c === 86) return { label: '陣雪', emoji: '🌨️' };
+      if (c >= 95 && c <= 99) return { label: '雷陣雨', emoji: '⛈️' };
+      return { label: '多雲', emoji: '⛅' };
+    }
+
+    function formatShortDate(isoStr) {
+      if (!isoStr || typeof isoStr !== 'string') return '';
+      const parts = isoStr.split('-');
+      if (parts.length !== 3) return isoStr;
+      return parseInt(parts[1], 10) + '/' + parseInt(parts[2], 10);
+    }
+
+    function getWeekdayZh(isoStr) {
+      try {
+        const d = new Date(isoStr + 'T12:00:00');
+        const names = ['日', '一', '二', '三', '四', '五', '六'];
+        return names[d.getDay()] || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    async function fetchWeather(locKey, forceRefresh) {
+      const loc = WEATHER_LOCATIONS[locKey] || WEATHER_LOCATIONS.sendai;
+      if (!forceRefresh && state.weatherCache[loc.key] && !state.weatherCache[loc.key].error) {
+        updateWeatherSlot();
+        return;
+      }
+
+      state.weatherLoading = true;
+      updateWeatherSlot();
+
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat +
+          '&longitude=' + loc.lon +
+          '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m' +
+          '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
+          '&timezone=Asia%2FTokyo&forecast_days=6';
+
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+
+        const current = data.current || {};
+        const daily = data.daily || {};
+        const times = Array.isArray(daily.time) ? daily.time : [];
+
+        const forecastDays = times.map((dateStr, idx) => ({
+          date: dateStr,
+          label: formatShortDate(dateStr),
+          weekday: getWeekdayZh(dateStr),
+          code: daily.weather_code ? daily.weather_code[idx] : 2,
+          max: daily.temperature_2m_max ? Math.round(daily.temperature_2m_max[idx]) : '--',
+          min: daily.temperature_2m_min ? Math.round(daily.temperature_2m_min[idx]) : '--',
+          precip: daily.precipitation_probability_max && daily.precipitation_probability_max[idx] !== null
+            ? Math.round(daily.precipitation_probability_max[idx])
+            : 0
+        }));
+
+        state.weatherCache[loc.key] = {
+          temp: current.temperature_2m !== undefined ? Math.round(current.temperature_2m) : '--',
+          feelsLike: current.apparent_temperature !== undefined ? Math.round(current.apparent_temperature) : '--',
+          wind: current.wind_speed_10m !== undefined ? Math.round(current.wind_speed_10m) : '--',
+          code: current.weather_code !== undefined ? current.weather_code : 2,
+          todayMax: forecastDays[0] ? forecastDays[0].max : '--',
+          todayMin: forecastDays[0] ? forecastDays[0].min : '--',
+          todayPrecip: forecastDays[0] ? forecastDays[0].precip : 0,
+          forecast: forecastDays,
+          updatedAt: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false }),
+          error: false
+        };
+      } catch (err) {
+        state.weatherCache[loc.key] = {
+          error: true
+        };
+      } finally {
+        state.weatherLoading = false;
+        updateWeatherSlot();
+      }
+    }
+
+    function selectWeatherLoc(locKey) {
+      state.weatherLoc = locKey;
+      fetchWeather(locKey, false);
+    }
+
+    function refreshCurrentWeather() {
+      fetchWeather(state.weatherLoc, true);
+    }
+
+    function updateWeatherSlot() {
+      const slot = document.getElementById('weather-widget-slot');
+      if (!slot) return;
+      slot.innerHTML = buildWeatherWidgetHtml();
+      refreshIcons();
+    }
+
+    function buildWeatherWidgetHtml() {
+      const loc = WEATHER_LOCATIONS[state.weatherLoc] || WEATHER_LOCATIONS.sendai;
+      const data = state.weatherCache[loc.key];
+
+      const locPills = Object.values(WEATHER_LOCATIONS).map(item => {
+        const active = item.key === loc.key;
+        return '<button type="button" onclick="selectWeatherLoc(\'' + item.key + '\')" ' +
+          'class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all ' +
+          (active ? 'bg-amber-400 text-indigoDeep-dark shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20') + '">' +
+          escapeHtml(item.shortName) +
+          '</button>';
+      }).join('');
+
+      let bodyHtml = '';
+      if (state.weatherLoading && !data) {
+        bodyHtml =
+          '<div class="py-5 text-center text-xs text-slate-200 flex items-center justify-center gap-2">' +
+            '<i data-lucide="loader-2" class="w-4 h-4 animate-spin text-amber-300"></i>' +
+            '<span>正在更新 ' + escapeHtml(loc.name) + ' 即時天氣…</span>' +
+          '</div>';
+      } else if (!data || data.error) {
+        bodyHtml =
+          '<div class="py-3.5 px-3 bg-white/10 rounded-xl text-center space-y-1.5">' +
+            '<div class="text-xs font-semibold text-amber-200">目前為離線狀態或無法取得天氣資料</div>' +
+            '<div class="text-[11px] text-slate-300">12 月初仙台均溫約 2°C–10°C，山寺較冷易結霜，請注意防滑保暖。</div>' +
+            '<button type="button" onclick="refreshCurrentWeather()" class="mt-1 inline-flex items-center gap-1 text-[11px] font-bold bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full text-white">' +
+              '<i data-lucide="refresh-cw" class="w-3 h-3"></i> 重新嘗試' +
+            '</button>' +
+          '</div>';
+      } else {
+        const info = getWmoInfo(data.code);
+        const stripHtml = data.forecast.map(day => {
+          const dInfo = getWmoInfo(day.code);
+          return (
+            '<div class="flex-shrink-0 w-[70px] bg-white/10 border border-white/10 rounded-xl py-2 px-1.5 text-center">' +
+              '<div class="text-[10px] font-semibold text-slate-200">' + escapeHtml(day.label) + '(' + escapeHtml(day.weekday) + ')</div>' +
+              '<div class="text-base leading-none my-1.5">' + dInfo.emoji + '</div>' +
+              '<div class="text-[11px] font-bold text-white">' + day.max + '°<span class="text-slate-300 font-normal">/' + day.min + '°</span></div>' +
+              '<div class="text-[10px] text-sky-200 mt-0.5">💧' + day.precip + '%</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        bodyHtml =
+          '<div class="flex items-center justify-between gap-3 py-1">' +
+            '<div class="flex items-center gap-3">' +
+              '<div class="text-4xl leading-none select-none">' + info.emoji + '</div>' +
+              '<div>' +
+                '<div class="flex items-baseline gap-2">' +
+                  '<span class="text-2xl font-extrabold tracking-tight">' + data.temp + '°C</span>' +
+                  '<span class="text-xs font-semibold text-amber-300">' + escapeHtml(info.label) + '</span>' +
+                '</div>' +
+                '<div class="text-[11px] text-slate-200 mt-0.5">體感 ' + data.feelsLike + '°C · 高 ' + data.todayMax + '° / 低 ' + data.todayMin + '°</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="text-right text-[11px] text-slate-200 space-y-0.5 flex-shrink-0">' +
+              '<div>💧 降雨 ' + data.todayPrecip + '%</div>' +
+              '<div>💨 風速 ' + data.wind + ' km/h</div>' +
+              '<div class="text-[10px] text-slate-300">更新 ' + escapeHtml(data.updatedAt) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="mt-3 pt-2.5 border-t border-white/15 flex gap-2 overflow-x-auto no-scrollbar">' +
+            stripHtml +
+          '</div>';
+      }
+
+      return (
+        '<div class="bg-gradient-to-br from-indigoDeep to-indigoDeep-light text-white rounded-2xl p-3.5 shadow-card border border-indigoDeep-light/40">' +
+          '<div class="flex items-center justify-between gap-2 mb-2.5">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              locPills +
+            '</div>' +
+            '<button type="button" onclick="refreshCurrentWeather()" title="重新整理天氣" ' +
+              'class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition-colors flex-shrink-0">' +
+              '<i data-lucide="refresh-cw" class="w-3.5 h-3.5 ' + (state.weatherLoading ? 'animate-spin' : '') + '"></i>' +
+            '</button>' +
+          '</div>' +
+          bodyHtml +
+        '</div>'
+      );
+    }
+
+    // =========================================================================
+    // 3. COMPLETE 6-DAY ITINERARY DATA (WITH COLOR-CODED TRANSIT CONNECTORS)
+    // =========================================================================
+
+    const ITINERARY_DATA = [
+      {
+        day: 1,
+        date: '12/1',
+        weekday: '二',
+        shortTitle: '抵達・牛舌',
+        theme: '抵達仙台・牛舌首餐與宵夜',
+        highlight: '虎航 IT254 抵達・善治郎牛舌＋西口居酒屋續攤',
+        estCost: '約 ¥680／人',
+        items: [
+          {
+            id: 'd1-1',
+            time: '18:45',
+            title: '抵達仙台機場（虎航 IT254）',
+            category: '交通',
+            note: '入境領行李後依指標前往「仙台空港站」，可直接刷 Suica / ICOCA 進站。',
+            mapQuery: '仙台空港駅',
+            transitsAfter: [
+              {
+                mode: 'train',
+                time: '19:15–19:40',
+                line: '仙台空港アクセス線',
+                platform: '全車各站停車',
+                route: '仙台機場 → 仙台站',
+                duration: '25 分鐘',
+                fare: '¥680／人'
+              },
+              {
+                mode: 'walk',
+                time: '19:45–19:55',
+                line: '步行',
+                route: '仙台站西口步行至飯店',
+                duration: '4 分鐘',
+                fare: '免費'
+              }
+            ]
+          },
+          {
+            id: 'd1-2',
+            time: '20:00',
+            title: 'Daiwa Roynet Hotel 仙台西口 PREMIER Check-in',
+            category: '住宿',
+            note: '辦理 5 晚連住手續、放好行李，飯店旁邊就是仙台朝市與商店街。',
+            mapQuery: 'ダイワロイネットホテル仙台西口 PREMIER',
+            transitsAfter: [
+              {
+                mode: 'walk',
+                time: '20:20–20:30',
+                line: '步行',
+                route: '步行至善治郎 仙台站前本店',
+                duration: '5–6 分鐘',
+                fare: '免費'
+              }
+            ]
+          },
+          {
+            id: 'd1-3',
+            time: '20:30',
+            title: '善治郎 仙台站前本店（牛舌晚餐）',
+            category: '美食',
+            note: '營業至 23:00（L.O. 22:30），炭烤厚切牛舌配牛尾湯，開啟仙台美食第一站！',
+            mapQuery: 'たんや善治郎 仙台駅前本店',
+            transitsAfter: [
+              {
+                mode: 'walk',
+                time: '22:00',
+                line: '步行',
+                route: '步行至西口居酒屋',
+                duration: '3–8 分鐘',
+                fare: '免費'
+              }
+            ]
+          },
+          {
+            id: 'd1-4',
+            time: '22:00–24:00',
+            title: '西口居酒屋續攤',
+            category: '居酒屋',
+            note: '第一晚在仙台西口輕鬆喝一杯！點擊下方按鈕直接挑選「羊排居酒屋清單」西口 8 間口袋名店。',
+            mapQuery: '仙台駅西口 居酒屋',
+            jumpArea: '仙台車站・西口'
+          }
+        ]
+      },
+      {
+        day: 2,
+        date: '12/2',
+        weekday: '三',
+        shortTitle: '朝市・燒肉',
+        theme: '朝市海鮮・盧普巴士・米澤牛燒肉',
+        highlight: '盧普一日券巡禮＋熟成豬排＋仔虎燒肉',
+        estCost: '約 ¥700／人（一日券）',
+        items: [
+          {
+            id: 'd2-1',
+            time: '08:30–09:30',
+            title: '仙台朝市',
+            category: '美食',
+            note: '就在飯店旁！必吃現炸可樂餅、現開生蠔與新鮮海鮮丼。',
+            mapQuery: '仙台朝市',
+            transitsBefore: [
+              {
+                mode: 'walk',
+                time: '08:25–08:30',
+                line: '步行',
+                route: '飯店步行至仙台朝市',
+                duration: '3 分鐘',
+                fare: '免費'
+              }
+            ],
+            transitsAfter: [
+              {
+                mode: 'bus',
+                time: '09:30–10:02',
+                line: '盧普仙台（るーぷる仙台）',
+                platform: '仙台站西口 16號乘車處',
+                route: '仙台站 → 仙台城跡（買一日券最划算）',
+                duration: '22 分鐘',
+                fare: '一日券 ¥700'
+              }
+            ]
+          },
+          {
+            id: 'd2-2',
+            time: '10:00–11:00',
+            title: '仙台城跡',
+            category: '景點',
+            note: '必拍伊達政宗騎馬像與仙台市區展望（免費；資料展示館憑一日券可折價）。',
+            mapQuery: '仙台城跡',
+            webUrl: 'https://loople-sendai.jp/',
+            webLabel: '盧普巴士官網',
+            transitsAfter: [
+              {
+                mode: 'bus',
+                time: '11:05–11:25',
+                line: '盧普仙台續搭',
+                route: '仙台城跡 → 大崎八幡宮',
+                duration: '20 分鐘',
+                fare: '一日券涵蓋'
+              }
+            ]
+          },
+          {
+            id: 'd2-3',
+            time: '11:30–12:30',
+            title: '大崎八幡宮',
+            category: '景點',
+            note: '日本國寶社殿，黑漆與金箔裝飾極為華麗（參拜免費）。',
+            mapQuery: '大崎八幡宮',
+            transitsAfter: [
+              {
+                mode: 'bus',
+                time: '12:30–12:50',
+                line: '盧普仙台至廣瀨通站',
+                platform: '広瀬通駅下車',
+                route: '大崎八幡宮 → 廣瀨通站',
+                duration: '20 分鐘',
+                fare: '一日券涵蓋'
+              },
+              {
+                mode: 'walk',
+                time: '12:50–13:00',
+                line: '步行',
+                route: '步行至フライ家',
+                duration: '7–8 分鐘',
+                fare: '免費'
+              }
+            ]
+          },
+          {
+            id: 'd2-4',
+            time: '13:00',
+            title: '熟成豬排 フライ家',
+            category: '美食',
+            note: '超人氣低溫熟成炸豬排專賣店，外酥內嫩多汁。',
+            warning: '午間營業至 14:30，建議準時抵達避免久候。',
+            mapQuery: '熟成とんかつ フライ家 仙台'
+          },
+          {
+            id: 'd2-5',
+            time: '14:00–18:00',
+            title: '仙台車站周邊逛街',
+            category: '購物',
+            note: 'S-PAL、PARCO、一番町商店街悠閒逛街採買。',
+            mapQuery: 'S-PAL 仙台',
+            transitsAfter: [
+              {
+                mode: 'walk',
+                time: '18:20–18:30',
+                line: '步行',
+                route: '步行至克里斯路商店街',
+                duration: '6 分鐘',
+                fare: '免費'
+              }
+            ]
+          },
+          {
+            id: 'd2-6',
+            time: '18:30–20:30',
+            title: '仔虎燒肉 クリスロード店',
+            category: '美食',
+            note: '米澤牛燒肉名店大快朵頤！結束後順路超商買酒回飯店小酌。',
+            mapQuery: '米沢牛焼肉 仔虎 クリスロード店'
+          }
+        ]
+      },
+      {
+        day: 3,
+        date: '12/3',
+        weekday: '四',
+        shortTitle: '鹽釜・松島',
+        theme: '鹽竈神社・水產市場・松島・牛舌閣',
+        highlight: '鹽釜自組海鮮丼＋松島三景＋牛舌閣',
+        estCost: '約 ¥1,600／人（含計程車分攤）',
+        items: [
+          {
+            id: 'd3-1',
+            time: '09:50–10:40',
+            title: '鹽竈神社',
+            category: '景點',
+            note: '表參道／東參道參拜東北鎮護千年名社（免費）。',
+            mapQuery: '鹽竈神社',
+            transitsBefore: [
+              {
+                mode: 'train',
+                time: '09:24–09:53',
+                line: 'JR 仙石線 仙台 → 本鹽釜',
+                platform: '10號月台',
+                route: 'JR 仙台站 → 本鹽釜站',
+                duration: '29 分鐘',
+                fare: 'IC ¥341（現金 ¥350）'
+              },
+              {
+                mode: 'walk',
+                time: '09:53–10:08',
+                line: '步行',
+                route: '本鹽釜站步行至鹽竈神社',
+                duration: '15 分鐘',
+                fare: '免費'
+              }
+            ],
+            transitsAfter: [
+              {
+                mode: 'taxi',
+                time: '11:15–11:25',
+                line: '計程車 → 鹽釜水產市場',
+                platform: '3人合搭最省時',
+                route: '鹽竈神社 → 鹽釜水產市場',
+                duration: '6–10 分鐘',
+                fare: '約 ¥350–¥450／人'
+              }
+            ]
+          },
+          {
+            id: 'd3-2',
+            time: '11:30–12:30',
+            title: '鹽釜水產市場（自組海鮮丼）',
+            category: '美食',
+            note: '自由挑選新鮮鮪魚、海膽、鮭魚卵，組裝專屬豪華海鮮丼！',
+            warning: '⚠️ 週四營業至 13:00，12:30 陸續收攤，務必準時抵達！',
+            mapQuery: '塩釜水産物仲卸市場',
+            transitsAfter: [
+              {
+                mode: 'walk',
+                time: '12:35–12:50',
+                line: '步行',
+                route: '水產市場步行至東鹽釜站',
+                duration: '10–15 分鐘',
+                fare: '免費'
+              },
+              {
+                mode: 'train',
+                time: '12:55–13:03',
+                line: 'JR 仙石線 東鹽釜 → 松島海岸',
+                platform: '往高城町／石卷',
+                route: '東鹽釜站 → 松島海岸站',
+                duration: '8 分鐘',
+                fare: '¥210／人'
+              }
+            ]
+          },
+          {
+            id: 'd3-3',
+            time: '13:00–16:00',
+            title: '松島海岸（日本三景）',
+            category: '景點',
+            note: '漫步瑞巖寺、五大堂、福浦橋，必吃現烤帶殼牡蠣與海景茶室。',
+            mapQuery: '松島海岸',
+            transitsAfter: [
+              {
+                mode: 'train',
+                time: '16:10–16:50',
+                line: 'JR 仙石線 松島海岸 → 仙台',
+                platform: '往あおば通',
+                route: '松島海岸站 → 仙台站',
+                duration: '40 分鐘',
+                fare: '¥440／人'
+              },
+              {
+                mode: 'subway',
+                time: '18:15–18:30',
+                line: '步行 10 分 或 地下鐵南北線',
+                platform: '廣瀨通站步行 3 分',
+                route: '仙台站 → 廣瀨通站（電力大樓）',
+                duration: '約 10 分鐘',
+                fare: '地鐵 ¥210（步行免費）'
+              }
+            ]
+          },
+          {
+            id: 'd3-4',
+            time: '18:30–19:30',
+            title: '牛舌閣 電力大樓店',
+            category: '美食',
+            note: '炭烤牛舌、生牛肉刺身（牛たんたたき）與番茄沙拉超人氣必點！',
+            mapQuery: '牛たん料理 閣 電力ビル店'
+          },
+          {
+            id: 'd3-5',
+            time: '20:00',
+            title: '國分町居酒屋續攤',
+            category: '居酒屋',
+            note: '電力大樓步行就能到國分町與文化橫丁，馬上挑選羊排居酒屋清單 12 間精選名店！',
+            mapQuery: '仙台 国分町 居酒屋',
+            jumpArea: '國分町・一番町'
+          }
+        ]
+      },
+      {
+        day: 4,
+        date: '12/4',
+        weekday: '五',
+        shortTitle: '酒廠・點燈',
+        theme: '金蛇水神社・麒麟酒廠・聖誕點燈開幕日',
+        highlight: '✨ 12/4 聖誕市集＆光之樂章雙開幕首日！',
+        estCost: '約 ¥2,800／人（含見學費＆車資）',
+        items: [
+          {
+            id: 'd4-1',
+            time: '09:00–10:00',
+            title: '金蛇水神社',
+            category: '景點',
+            note: '東北知名招財神社，摸蛇紋石洗錢求金運、入手黑卡御守。',
+            mapQuery: '金蛇水神社',
+            transitsBefore: [
+              {
+                mode: 'train',
+                time: '08:12–08:33',
+                line: 'JR 東北本線／常磐線 仙台 → 岩沼',
+                route: '仙台站 → 岩沼站',
+                duration: '21 分鐘',
+                fare: 'IC ¥341'
+              },
+              {
+                mode: 'taxi',
+                time: '08:40–08:50',
+                line: '計程車 → 金蛇水神社',
+                platform: '建議先約 09:55 回程車',
+                route: '岩沼站 → 金蛇水神社',
+                duration: '10 分鐘',
+                fare: '約 ¥350–¥470／人'
+              }
+            ],
+            transitsAfter: [
+              {
+                mode: 'taxi',
+                time: '09:55–10:05',
+                line: '計程車回岩沼站',
+                route: '金蛇水神社 → 岩沼站',
+                duration: '10 分鐘',
+                fare: '約 ¥350–¥470／人'
+              },
+              {
+                mode: 'train',
+                time: '10:12–10:33',
+                line: 'JR 回仙台站',
+                route: '岩沼站 → 仙台站',
+                duration: '21 分鐘',
+                fare: 'IC ¥341'
+              },
+              {
+                mode: 'walk',
+                time: '10:45–10:55',
+                line: '步行',
+                route: '步行至だし廊 本店',
+                duration: '10 分鐘',
+                fare: '免費'
+              }
+            ]
+          },
+          {
+            id: 'd4-2',
+            time: '11:00–12:00',
+            title: 'だし廊 本店（高湯系人氣拉麵）',
+            category: '美食',
+            note: '以飛魚、貝類等天然高湯著稱的仙台必吃拉麵名店。',
+            mapQuery: 'だし廊 本店 仙台',
+            transitsAfter: [
+              {
+                mode: 'train',
+                time: '12:43–13:05',
+                line: 'JR 仙石線 仙台 → 多賀城',
+                platform: '10號月台',
+                route: '仙台站 → 多賀城站',
+                duration: '22 分鐘',
+                fare: 'IC ¥253'
+              },
+              {
+                mode: 'bus',
+                time: '13:15–13:30',
+                line: '麒麟酒廠免費接駁巴士',
+                platform: '多賀城站北口乘車',
+                route: '多賀城站 → 麒麟酒廠',
+                duration: '15 分鐘',
+                fare: '免費'
+              }
+            ]
+          },
+          {
+            id: 'd4-3',
+            time: '13:50–15:10',
+            title: '麒麟啤酒 仙台工廠見學',
+            category: '活動',
+            note: '含試飲 ¥1,000／人（需事先預約），品嚐麥汁與新鮮現壓一番搾生啤！',
+            mapQuery: 'キリンビール 仙台工場',
+            webUrl: 'https://www.kirin.co.jp/experience/factory/sendai/',
+            webLabel: '酒廠預約官網',
+            transitsAfter: [
+              {
+                mode: 'bus',
+                time: '15:40–15:55',
+                line: '免費接駁車回多賀城站',
+                route: '麒麟酒廠 → 多賀城站',
+                duration: '15 分鐘',
+                fare: '免費'
+              },
+              {
+                mode: 'train',
+                time: '16:06 或 16:22',
+                line: 'JR 仙石線 多賀城 → 仙台',
+                route: '多賀城站 → 仙台站',
+                duration: '22 分鐘',
+                fare: 'IC ¥253'
+              },
+              {
+                mode: 'subway',
+                time: '16:50–17:00',
+                line: '地下鐵南北線 仙台 → 勾當台公園站',
+                route: '仙台站 → 勾當台公園站',
+                duration: '8 分鐘',
+                fare: '¥210／人'
+              }
+            ]
+          },
+          {
+            id: 'd4-4',
+            time: '17:00',
+            title: '錦町公園 仙台聖誕市集 2026',
+            category: '活動',
+            note: '🎉 12/4 開幕首日免費入場！營業時間 16:00–22:00，喝杯熱紅酒感受冬日聖誕氣氛。',
+            mapQuery: '仙台市 錦町公園',
+            webUrl: 'https://sendai-christmas.com/',
+            webLabel: '聖誕市集官網',
+            transitsAfter: [
+              {
+                mode: 'walk',
+                time: '17:35–17:40',
+                line: '步行',
+                route: '步行至定禪寺通',
+                duration: '5 分鐘',
+                fare: '免費'
+              }
+            ]
+          },
+          {
+            id: 'd4-5',
+            time: '17:40',
+            title: '定禪寺通 光之樂章點燈開幕日',
+            category: '活動',
+            note: '17:40 開幕儀式、18:00 正式點燈！整排櫸樹化身金色燈海。',
+            warning: '18:30 / 19:00 / 20:00 有 Starlight Wink 全街熄燈 1 分鐘再齊亮，記得提早準備錄影！',
+            mapQuery: '定禅寺通 仙台',
+            webUrl: 'https://sendaihikape.jp/',
+            webLabel: '光之樂章官網'
+          },
+          {
+            id: 'd4-6',
+            time: '晚餐',
+            title: '聖誕市集美食 or 國分町居酒屋',
+            category: '居酒屋',
+            note: '可直接吃市集德國香腸配熱紅酒，或散步進國分町挑一間居酒屋／仙台芹菜鍋暖胃！',
+            mapQuery: '仙台 国分町 居酒屋',
+            jumpArea: '國分町・一番町'
+          }
+        ]
+      },
+      {
+        day: 5,
+        date: '12/5',
+        weekday: '六',
+        shortTitle: '絕景山寺',
+        theme: '絕景山寺・仙台市區逛街晚餐',
+        highlight: '1,015 階五大堂雪谷絕景＋冬季芹菜鍋／居酒屋',
+        estCost: '約 ¥2,300／人（含入山費）',
+        items: [
+          {
+            id: 'd5-1',
+            time: '10:30–13:30',
+            title: '山寺 立石寺',
+            category: '景點',
+            note: '挑戰 1,015 階石梯登頂五大堂俯瞰山谷絕景，下山必吃門前町力蒟蒻與手打蕎麥麵。',
+            warning: '⚠️ 入山費 ¥500 僅收現金；12 月初石階易結霜結冰，請務必穿防滑鞋！',
+            mapQuery: '宝珠山 立石寺 山寺',
+            transitsBefore: [
+              {
+                mode: 'train',
+                time: '09:11–10:16 (或 10:15–11:18)',
+                line: 'JR 仙山線 仙台 → 山寺',
+                platform: '往山形方向，約1小時1班',
+                route: '仙台站 → 山寺站',
+                duration: '65 分鐘',
+                fare: 'IC ¥902（現金 ¥910）'
+              },
+              {
+                mode: 'walk',
+                time: '10:16–10:25',
+                line: '步行',
+                route: '山寺站步行至立石寺登山口',
+                duration: '7 分鐘',
+                fare: '免費'
+              }
+            ],
+            transitsAfter: [
+              {
+                mode: 'train',
+                time: '13:30–14:35 (或 14:30–15:35)',
+                line: 'JR 仙山線 山寺 → 仙台',
+                route: '山寺站 → 仙台站',
+                duration: '65 分鐘',
+                fare: 'IC ¥902'
+              }
+            ]
+          },
+          {
+            id: 'd5-2',
+            time: '下午–晚上',
+            title: '仙台市區逛街＆慶功晚餐',
+            category: '美食',
+            note: '最後一個完整夜晚！補逛市區藥妝服飾，晚餐推薦冬季限定仙台芹菜鍋或從羊排居酒屋清單挑一間慶功。',
+            mapQuery: '仙台駅',
+            jumpArea: '全部地區'
+          }
+        ]
+      },
+      {
+        day: 6,
+        date: '12/6',
+        weekday: '日',
+        shortTitle: '天滿宮・返台',
+        theme: '榴岡天滿宮・伴手禮採買・返台',
+        highlight: '學問神社散步・仙台站最後補貨・虎航 IT255',
+        estCost: '約 ¥840／人',
+        items: [
+          {
+            id: 'd6-1',
+            time: '上午',
+            title: '榴岡天滿宮',
+            category: '景點',
+            note: '清幽典雅的學問之神天滿宮，賞景參拜、挑選可愛御守。',
+            mapQuery: '榴岡天満宮',
+            transitsBefore: [
+              {
+                mode: 'train',
+                time: '上午',
+                line: 'JR 仙石線 仙台 → 榴ヶ岡站',
+                platform: '或東口步行 15 分',
+                route: '仙台站 → 榴ヶ岡站（步行 3 分）',
+                duration: '2 分鐘',
+                fare: 'IC ¥155'
+              }
+            ]
+          },
+          {
+            id: 'd6-2',
+            time: '中午–16:30',
+            title: '仙台站最後採買伴手禮 & 回飯店領行李',
+            category: '購物',
+            note: 'S-PAL、牛舌通、毛豆泥小徑一次買齊萩之月、喜久福、牛舌仙貝，最後回飯店取行李。',
+            mapQuery: 'ずんだ小径 仙台駅',
+            transitsAfter: [
+              {
+                mode: 'train',
+                time: '16:40–17:05',
+                line: '仙台空港アクセス線 仙台 → 仙台機場',
+                platform: '建議 17:10–17:30 前報到',
+                route: '仙台站 → 仙台機場',
+                duration: '25 分鐘',
+                fare: '¥680／人'
+              }
+            ]
+          },
+          {
+            id: 'd6-3',
+            time: '19:40',
+            title: '虎航 IT255 返台',
+            category: '交通',
+            note: '帶著滿滿仙台美食與回憶平安飛回台灣！',
+            mapQuery: '仙台空港 国際線'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. COMPLETE FOOD & IZAKAYA DATA (ALL 25 STARRED + SCHEDULED + CURATED)
+    // =========================================================================
+
+    const FOOD_AREAS = [
+      { key: '仙台車站・西口', title: '仙台車站・西口', subtitle: '飯店步行圈・仙台銀座・站前酒場' },
+      { key: '仙台車站・東口', title: '仙台車站・東口', subtitle: '東口深夜酒場・榴岡周邊' },
+      { key: '國分町・一番町', title: '國分町・一番町', subtitle: '文化橫丁・定禪寺通美食激戰區' },
+      { key: '鹽釜・松島', title: '鹽釜・松島', subtitle: '三陸海產・壽司・現烤牡蠣與海景茶室' },
+      { key: '山寺・近郊', title: '山寺・近郊', subtitle: '參道名物力蒟蒻與手打蕎麥麵' }
+    ];
+
+    const DEFAULT_FOODS = [
+      // --- 仙台車站・西口：羊排清單 (8) ---
+      { id: 'st-w1', name: '駅前酒場 丸昌', area: '仙台車站・西口', type: '居酒屋', starred: true, scheduled: '', desc: '高CP值串燒大衆酒場，早午晚皆可開喝，氣氛熱鬧平價過癮。', mapQuery: '駅前酒場 丸昌 仙台' },
+      { id: 'st-w2', name: '仙台伊達炉端 強次朗', area: '仙台車站・西口', type: '居酒屋', starred: true, scheduled: '', desc: '爐端燒與宮城地酒名店，站前大樓交通超方便。', mapQuery: '仙台伊達炉端 強次朗' },
+      { id: 'st-w3', name: 'オ酒ト定食ノ店 暖家', area: '仙台車站・西口', type: '居酒屋', starred: true, scheduled: '', desc: '隱身仙台銀座的溫馨定食與小酌酒館，手作下酒菜很用心。', mapQuery: 'オ酒ト定食ノ店 暖家 仙台' },
+      { id: 'st-w4', name: '酒場 美々', area: '仙台車站・西口', type: '居酒屋', starred: true, scheduled: '', desc: '仙台銀座人氣創意下酒菜酒場，輕鬆好聊。', mapQuery: '酒場 美々 仙台' },
+      { id: 'st-w5', name: '焼肉 神楽', area: '仙台車站・西口', type: '餐廳', starred: true, scheduled: '', desc: '嚴選和牛燒肉與炭火內臟，肉質鮮美口碑極佳。', mapQuery: '焼肉 神楽 仙台' },
+      { id: 'st-w6', name: 'もつ焼 佐㐂乃', area: '仙台車站・西口', type: '居酒屋', starred: true, scheduled: '', desc: '炭火內臟串燒名店，配生啤或 Highball 絕佳。', mapQuery: 'もつ焼 佐㐂乃 仙台' },
+      { id: 'st-w7', name: '居酒屋 ととと', area: '仙台車站・西口', type: '居酒屋', starred: true, scheduled: '', desc: '新鮮海鮮料理與豐富日本酒選擇，本町高評價酒場。', mapQuery: '居酒屋 ととと 仙台' },
+      { id: 'st-w8', name: 'Shinogi 2', area: '仙台車站・西口', type: '居酒屋', starred: true, scheduled: '', desc: '人氣串燒居酒屋二號店，空間舒適、下酒菜水準穩定。', mapQuery: 'しのぎ 2号店 仙台' },
+
+      // --- 仙台車站・西口：已排定 & 精選 ---
+      { id: 'sc-1', name: '善治郎 仙台站前本店', area: '仙台車站・西口', type: '餐廳', starred: false, scheduled: 'Day 1 晚餐', desc: '炭烤厚切牛舌定食與濃郁牛尾湯，營業至 23:00（L.O. 22:30）。', mapQuery: 'たんや善治郎 仙台駅前本店' },
+      { id: 'sc-2', name: '仙台朝市', area: '仙台車站・西口', type: '小吃甜點', starred: false, scheduled: 'Day 2 早餐', desc: '就在飯店旁！必吃現炸可樂餅、現開生蠔與平價海鮮丼。', mapQuery: '仙台朝市' },
+      { id: 'cu-1', name: 'ずんだ茶寮 毛豆奶昔', area: '仙台車站・西口', type: '小吃甜點', starred: false, scheduled: '', desc: '仙台車站必喝招牌毛豆泥奶昔（ずんだシェイク），香甜濃郁滑順。', mapQuery: 'ずんだ茶寮 仙台駅' },
+      { id: 'cu-2', name: '珈琲まめ坊', area: '仙台車站・西口', type: '咖啡廳', starred: false, scheduled: '', desc: '仙台在地口碑自家烘焙咖啡館，手沖單品與復古氛圍超療癒。', mapQuery: '珈琲まめ坊 仙台' },
+
+      // --- 仙台車站・東口：羊排清單 (5) ---
+      { id: 'st-e1', name: '大衆とり酒場 とりいちず 仙台東口店', area: '仙台車站・東口', type: '居酒屋', starred: true, scheduled: '', desc: '水炊鍋與烤雞串燒超平價，開到凌晨 4 點，深夜續攤救星！', mapQuery: '大衆とり酒場 とりいちず 仙台東口店' },
+      { id: 'st-e2', name: '大衆酒場 いのまる', area: '仙台車站・東口', type: '居酒屋', starred: true, scheduled: '', desc: '東口熱鬧大衆酒場，下酒菜品項豐富、適合多人聚餐。', mapQuery: '大衆酒場 いのまる 仙台東口' },
+      { id: 'st-e3', name: 'Sarasa', area: '仙台車站・東口', type: '居酒屋', starred: true, scheduled: '', desc: '榴岡一帶質感居酒屋，氣氛溫馨、料理細緻。', mapQuery: 'さらさ 仙台 榴岡' },
+      { id: 'st-e4', name: '串鳥 新寺店', area: '仙台車站・東口', type: '居酒屋', starred: true, scheduled: '', desc: '北海道人氣平價串燒名店，附免費熱雞湯與蘿蔔泥超暖心。', mapQuery: '串鳥 新寺店 仙台' },
+      { id: 'st-e5', name: 'たしろ酒場', area: '仙台車站・東口', type: '居酒屋', starred: true, scheduled: '', desc: '在地人氣酒場，體驗仙台在地人下班小酌的真實氛圍。', mapQuery: 'たしろ酒場 仙台' },
+
+      // --- 國分町・一番町：羊排清單 (12) ---
+      { id: 'st-k1', name: '居酒屋 ちょーちょ', area: '國分町・一番町', type: '居酒屋', starred: true, scheduled: '', desc: '必訪超人氣爐端燒名店！炭火直烤宮城海產與東北清酒，強烈建議提前訂位。', mapQuery: '居酒屋 ちょーちょ 仙台' },
+      { id: 'st-k2', name: 'ちょうつがひ', area: '國分町・一番町', type: '居酒屋', starred: true, scheduled: '', desc: 'ちょーちょ姊妹店，主打精緻和食與嚴選清酒，質感滿分。', mapQuery: 'ちょうつがひ 仙台' },
+      { id: 'st-k3', name: 'ちょーちょむすび', area: '國分町・一番町', type: '居酒屋', starred: true, scheduled: '', desc: 'ちょーちょ系列人氣居酒屋，炭烤料理與地酒同樣出色。', mapQuery: 'ちょーちょむすび 仙台' },
+      { id: 'st-k4', name: 'Carnival', area: '國分町・一番町', type: '居酒屋', starred: true, scheduled: '', desc: '國分町氣氛活潑的熱門酒場，營業至凌晨 1 點，適合宵夜續攤。', mapQuery: 'カーニバル 仙台 国分町 居酒屋' },
+      { id: 'st-k5', name: '居酒屋 赤猿', area: '國分町・一番町', type: '居酒屋', starred: true, scheduled: '', desc: '國分町在地人氣居酒屋，營業至深夜、下酒菜豐富。', mapQuery: '居酒屋 赤猿 仙台 国分町' },
+      { id: 'st-k6', name: 'しのぎ', area: '國分町・一番町', type: '居酒屋', starred: true, scheduled: '', desc: '一番町人氣炭火料理與清酒居酒屋，氛圍簡約好聚會。', mapQuery: 'しのぎ 仙台 一番町' },
+      { id: 'st-k7', name: '源氏', area: '國分町・一番町', type: '居酒屋', starred: true, scheduled: '', desc: '文化橫丁經典老字號居酒屋，體驗昭和酒場風情與手作小菜。', mapQuery: '源氏 仙台 文化横丁' },
+      { id: 'st-k8', name: 'さわき', area: '國分町・一番町', type: '居酒屋', starred: true, scheduled: '', desc: '文化橫丁人氣串燒與料理名店，下午就開門可以提早開喝。', mapQuery: 'さわき 仙台 文化横丁' },
+      { id: 'st-k9', name: '鳥吉', area: '國分町・一番町', type: '居酒屋', starred: true, scheduled: '', desc: '國分町燒鳥名店，炭火現烤雞肉串香氣逼人。', mapQuery: '鳥吉 仙台 国分町' },
+      { id: 'st-k10', name: '創作料理 真都 －マツ－', area: '國分町・一番町', type: '居酒屋', starred: true, scheduled: '', desc: '精緻創作日本料理酒館，營業至凌晨 1 點。', mapQuery: '創作料理 真都 マツ 仙台' },
+      { id: 'st-k11', name: '千一ホルモン', area: '國分町・一番町', type: '餐廳', starred: true, scheduled: '', desc: '國分町人氣內臟燒肉名店，肉香濃郁配冰啤酒超爽快。', mapQuery: '千一ホルモン 仙台 国分町' },
+      { id: 'st-k12', name: '大衆酒場 五の五 一番町店', area: '國分町・一番町', type: '居酒屋', starred: true, scheduled: '', desc: '平價大衆酒場，一路開到清晨 5 點，續攤不怕沒地方去！', mapQuery: '大衆酒場 五の五 一番町店 仙台' },
+
+      // --- 國分町・一番町：已排定 & 精選 ---
+      { id: 'sc-3', name: '熟成豬排 フライ家', area: '國分町・一番町', type: '餐廳', starred: false, scheduled: 'Day 2 午餐', desc: '超人氣熟成炸豬排，午間營業至 14:30，建議準時抵達。', mapQuery: '熟成とんかつ フライ家 仙台' },
+      { id: 'sc-4', name: '仔虎燒肉 クリスロード店', area: '國分町・一番町', type: '餐廳', starred: false, scheduled: 'Day 2 晚餐', desc: '頂級米澤牛燒肉名店，油花細緻入口即化。', mapQuery: '米沢牛焼肉 仔虎 クリスロード店' },
+      { id: 'sc-6', name: '牛舌閣 電力大樓店', area: '國分町・一番町', type: '餐廳', starred: false, scheduled: 'Day 3 晚餐', desc: '仙台傳奇牛舌老店！炭烤牛舌、生牛肉刺身與番茄沙拉必點。', mapQuery: '牛たん料理 閣 電力ビル店' },
+      { id: 'sc-7', name: 'だし廊 本店', area: '國分町・一番町', type: '餐廳', starred: false, scheduled: 'Day 4 午餐', desc: '飛魚、貝類等高湯系人氣拉麵，湯頭鮮美有層次。', mapQuery: 'だし廊 本店 仙台' },
+      { id: 'cu-3', name: 'Blue Leaf Cafe 仙台', area: '國分町・一番町', type: '咖啡廳', starred: false, scheduled: '', desc: '一番町明亮寬敞的質感咖啡廳，提供法式吐司、咖啡與充電座位。', mapQuery: 'Blue Leaf Cafe 仙台' },
+      { id: 'cu-8', name: '仙台芹菜鍋 侘び助', area: '國分町・一番町', type: '餐廳', starred: false, scheduled: '', desc: '冬季限定仙台名物「せり鍋」！脆甜芹菜連根下鍋配鴨肉高湯，Day 4/5 晚餐強推。', mapQuery: '侘び助 仙台 せり鍋' },
+
+      // --- 鹽釜・松島：已排定 & 精選 ---
+      { id: 'sc-5', name: '鹽釜水產市場', area: '鹽釜・松島', type: '餐廳', starred: false, scheduled: 'Day 3 午餐', desc: '自由挑料自組豪華海鮮丼！週四營業至 13:00，建議 11:30 準時抵達。', mapQuery: '塩釜水産物仲卸市場' },
+      { id: 'cu-4', name: '壽司哲 鹽釜', area: '鹽釜・松島', type: '餐廳', starred: false, scheduled: '', desc: '宮城鹽釜赫赫有名的江戶前壽司名店，三陸鮪魚與季節魚料鮮度滿分。', mapQuery: 'すし哲 塩釜' },
+      { id: 'cu-5', name: '渡憲 松島烤牡蠣', area: '鹽釜・松島', type: '小吃甜點', starred: false, scheduled: '', desc: '松島海岸人氣海鮮小攤，冬季肥美現烤帶殼牡蠣鮮甜爆汁。', mapQuery: '渡憲 松島 牡蠣' },
+      { id: 'cu-6', name: '松華堂菓子店', area: '鹽釜・松島', type: '咖啡廳', starred: false, scheduled: '', desc: '松島二樓海景茶室，必點招牌手工長崎蛋糕、布丁配宇治抹茶。', mapQuery: '松華堂菓子店 松島' },
+
+      // --- 山寺・近郊：精選 ---
+      { id: 'cu-7', name: '山寺 力蒟蒻＆蕎麥麵', area: '山寺・近郊', type: '小吃甜點', starred: false, scheduled: '', desc: '登 1,015 階前後必吃名物！醬油滷得入味彈牙的玉こんにゃく與山形手打蕎麥麵。', mapQuery: '山寺 力こんにゃく 蕎麦' }
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      { id: 'chk-1', text: '護照（確認效期 6 個月以上）', group: '行前必備', checked: false },
+      { id: 'chk-2', text: '日幣現金（含山寺入山費 ¥500、市場與計程車）', group: '行前必備', checked: false },
+      { id: 'chk-3', text: 'Suica / ICOCA（實體卡或 Apple Pay）', group: '行前必備', checked: false },
+      { id: 'chk-4', text: '防滑鞋（12 月初山寺石階易結霜結冰）', group: '行前必備', checked: false },
+      { id: 'chk-5', text: '保暖發熱衣、圍巾、手套與防風外套', group: '行前必備', checked: false },
+      { id: 'chk-6', text: '行動電源、充電線與網卡／eSIM', group: '行前必備', checked: false },
+      { id: 'chk-7', text: '麒麟酒廠見學預約確認畫面', group: '行前必備', checked: false },
+      { id: 'chk-8', text: '萩之月（菓匠三全招牌卡士達蛋糕）', group: '必買伴手禮', checked: false },
+      { id: 'chk-9', text: '喜久福（毛豆／抹茶鮮奶油大福）', group: '必買伴手禮', checked: false },
+      { id: 'chk-10', text: '牛舌仙貝＆毛豆泥周邊伴手禮', group: '必買伴手禮', checked: false }
+    ];
+
+    // =========================================================================
+    // 5. APPLICATION STATE & CORE NAVIGATION
+    // =========================================================================
+
+    const state = {
+      activeTab: 'itinerary',
+      activeDay: 1,
+      weatherLoc: 'sendai',
+      weatherLoading: false,
+      weatherCache: {},
+
+      visited: loadStorage(STORAGE_KEYS.VISITED, {}),
+      customFoods: loadStorage(STORAGE_KEYS.CUSTOM_FOODS, []),
+      foodSearch: '',
+      foodArea: '全部地區',
+      foodType: '全部',
+      showAddFoodForm: false,
+
+      exchangeRate: Number(loadStorage(STORAGE_KEYS.RATE, 0.215)) || 0.215,
+      travelers: loadStorage(STORAGE_KEYS.TRAVELERS, ['旅伴A', '旅伴B', '旅伴C']),
+      expenses: loadStorage(STORAGE_KEYS.EXPENSES, []),
+      editingNames: false,
+
+      checklist: loadStorage(STORAGE_KEYS.CHECKLIST, DEFAULT_CHECKLIST)
+    };
+
+    if (!Array.isArray(state.travelers) || state.travelers.length !== 3) {
+      state.travelers = ['旅伴A', '旅伴B', '旅伴C'];
+    }
+    if (!Array.isArray(state.customFoods)) state.customFoods = [];
+    if (!Array.isArray(state.expenses)) state.expenses = [];
+    if (!Array.isArray(state.checklist) || state.checklist.length === 0) {
+      state.checklist = DEFAULT_CHECKLIST.slice();
+    }
+
+    function refreshIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (e) {
+        // Safe fallback if icons CDN fails
+      }
+    }
+
+    function updateHeaderProgress() {
+      const el = document.getElementById('header-progress-text');
+      if (!el) return;
+      let total = 0;
+      let done = 0;
+      ITINERARY_DATA.forEach(day => {
+        day.items.forEach(item => {
+          total += 1;
+          if (state.visited[item.id]) done += 1;
+        });
+      });
+      el.textContent = done + '/' + total;
+    }
+
+    function updateBottomNav() {
+      const tabs = ['itinerary', 'food', 'split', 'info'];
+      tabs.forEach(tab => {
+        const btn = document.getElementById('nav-' + tab);
+        if (!btn) return;
+        const label = btn.querySelector('span');
+        if (tab === state.activeTab) {
+          btn.classList.remove('text-slate-400');
+          btn.classList.add('text-indigoDeep');
+          if (label) {
+            label.classList.remove('font-medium');
+            label.classList.add('font-bold');
+          }
+        } else {
+          btn.classList.remove('text-indigoDeep');
+          btn.classList.add('text-slate-400');
+          if (label) {
+            label.classList.remove('font-bold');
+            label.classList.add('font-medium');
+          }
+        }
+      });
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      renderMain();
+      try {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function renderMain() {
+      const main = document.getElementById('main-content');
+      if (!main) return;
+
+      updateHeaderProgress();
+      updateBottomNav();
+
+      if (state.activeTab === 'itinerary') {
+        main.innerHTML = renderItineraryTab();
+        fetchWeather(state.weatherLoc, false);
+      } else if (state.activeTab === 'food') {
+        main.innerHTML = renderFoodTab();
+      } else if (state.activeTab === 'split') {
+        main.innerHTML = renderSplitTab();
+      } else if (state.activeTab === 'info') {
+        main.innerHTML = renderInfoTab();
+      }
+
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 6. TAB 1: ITINERARY (行程 + 天氣 + 分色交通接駁卡)
+    // =========================================================================
+
+    const CATEGORY_STYLES = {
+      '交通': 'bg-sky-50 text-sky-700 border-sky-200',
+      '景點': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      '美食': 'bg-amber-50 text-amber-800 border-amber-200',
+      '住宿': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+      '購物': 'bg-pink-50 text-pink-700 border-pink-200',
+      '活動': 'bg-violet-50 text-violet-700 border-violet-200',
+      '居酒屋': 'bg-orange-50 text-orange-800 border-orange-200'
+    };
+
+    const TRANSIT_STYLES = {
+      train:  { emoji: '🚆', border: 'border-l-blue-500',   bg: 'bg-blue-50/75',    badge: 'bg-blue-100 text-blue-800' },
+      subway: { emoji: '🚇', border: 'border-l-purple-500', bg: 'bg-purple-50/75',  badge: 'bg-purple-100 text-purple-800' },
+      bus:    { emoji: '🚌', border: 'border-l-emerald-500',bg: 'bg-emerald-50/75', badge: 'bg-emerald-100 text-emerald-800' },
+      taxi:   { emoji: '🚕', border: 'border-l-amber-500',  bg: 'bg-amber-50/80',   badge: 'bg-amber-100 text-amber-900' },
+      walk:   { emoji: '🚶', border: 'border-l-slate-400',  bg: 'bg-stone-100/80',  badge: 'bg-stone-200 text-slate-700' }
+    };
+
+    function renderTransitList(transits) {
+      if (!Array.isArray(transits) || transits.length === 0) return '';
+      return '<div class="space-y-2 my-2.5">' + transits.map(t => {
+        const st = TRANSIT_STYLES[t.mode] || TRANSIT_STYLES.walk;
+        return (
+          '<div class="' + st.bg + ' border border-stone-200/80 border-l-4 ' + st.border + ' rounded-xl px-3 py-2.5">' +
+            '<div class="flex flex-wrap items-center gap-1.5">' +
+              '<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md ' + st.badge + '">' +
+                '<span>' + st.emoji + '</span>' +
+                '<span>' + escapeHtml(t.time) + '</span>' +
+              '</span>' +
+              (t.platform
+                ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigoDeep text-amber-300">' + escapeHtml(t.platform) + '</span>'
+                : '') +
+              '<span class="text-xs font-bold text-indigoDeep">' + escapeHtml(t.line) + '</span>' +
+            '</div>' +
+            '<div class="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px]">' +
+              '<span class="font-medium text-slate-700">' + escapeHtml(t.route) + '</span>' +
+              '<div class="flex items-center gap-1.5 flex-shrink-0">' +
+                (t.duration ? '<span class="bg-white/90 border border-stone-200 px-1.5 py-0.5 rounded text-[10px] font-semibold text-slate-600">⏱ ' + escapeHtml(t.duration) + '</span>' : '') +
+                (t.fare ? '<span class="bg-white/90 border border-amber-200 px-1.5 py-0.5 rounded text-[10px] font-bold text-amber-800">' + escapeHtml(t.fare) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('') + '</div>';
+    }
+
+    function selectDay(dayNum) {
+      state.activeDay = dayNum;
+      state.weatherLoc = DAY_TO_WEATHER_LOC[dayNum] || 'sendai';
+      renderMain();
+      const pill = document.getElementById('day-pill-' + dayNum);
+      if (pill && typeof pill.scrollIntoView === 'function') {
+        pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function toggleVisited(itemId) {
+      state.visited[itemId] = !state.visited[itemId];
+      saveStorage(STORAGE_KEYS.VISITED, state.visited);
+      renderMain();
+    }
+
+    function jumpToStarredIzakaya(area) {
+      state.foodArea = area || '全部地區';
+      state.foodType = '⭐ 羊排居酒屋清單 (25)';
+      state.foodSearch = '';
+      switchTab('food');
+    }
+
+    function renderItineraryTab() {
+      const dayData = ITINERARY_DATA.find(d => d.day === state.activeDay) || ITINERARY_DATA[0];
+      const doneCount = dayData.items.filter(i => state.visited[i.id]).length;
+      const pct = Math.round((doneCount / dayData.items.length) * 100);
+
+      const pillsHtml = ITINERARY_DATA.map(d => {
+        const active = d.day === state.activeDay;
+        return (
+          '<button type="button" id="day-pill-' + d.day + '" onclick="selectDay(' + d.day + ')" ' +
+            'class="flex-shrink-0 px-3.5 py-2 rounded-2xl border transition-all text-left min-w-[88px] ' +
+            (active ? 'bg-indigoDeep text-white border-indigoDeep shadow-sm' : 'bg-warmwhite text-slate-600 border-stone-200 hover:border-stone-300') + '">' +
+            '<div class="flex items-center justify-between gap-1.5">' +
+              '<span class="text-[11px] font-bold ' + (active ? 'text-amber-300' : 'text-slate-400') + '">DAY ' + d.day + '</span>' +
+              '<span class="text-[11px] font-medium ' + (active ? 'text-slate-200' : 'text-slate-500') + '">' + d.date + '(' + d.weekday + ')</span>' +
+            '</div>' +
+            '<div class="text-xs font-semibold mt-0.5 truncate">' + escapeHtml(d.shortTitle) + '</div>' +
+          '</button>'
+        );
+      }).join('');
+
+      const timelineHtml = dayData.items.map((item, idx) => {
+        const isDone = Boolean(state.visited[item.id]);
+        const isLast = idx === dayData.items.length - 1;
+        const hasAfter = Array.isArray(item.transitsAfter) && item.transitsAfter.length > 0;
+        const catClass = CATEGORY_STYLES[item.category] || 'bg-slate-100 text-slate-700 border-slate-200';
+
+        const beforeBlock = (Array.isArray(item.transitsBefore) && item.transitsBefore.length > 0)
+          ? '<div class="relative flex gap-3">' +
+              '<div class="flex flex-col items-center w-7 flex-shrink-0">' +
+                '<div class="w-0.5 flex-1 bg-stone-300/80"></div>' +
+              '</div>' +
+              '<div class="flex-1 min-w-0 pb-1">' + renderTransitList(item.transitsBefore) + '</div>' +
+            '</div>'
+          : '';
+
+        return (
+          beforeBlock +
+          '<div class="relative flex gap-3">' +
+            '<div class="flex flex-col items-center">' +
+              '<button type="button" onclick="toggleVisited(\'' + item.id + '\')" aria-label="標記已完成" ' +
+                'class="w-7 h-7 rounded-full flex items-center justify-center border-2 transition-all z-10 mt-0.5 flex-shrink-0 ' +
+                (isDone ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm' : 'bg-warmwhite border-stone-300 text-transparent hover:border-vermilion') + '">' +
+                '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>' +
+              '</button>' +
+              ((!isLast || hasAfter) ? '<div class="w-0.5 flex-1 bg-stone-300/80 my-1"></div>' : '') +
+            '</div>' +
+            '<div class="flex-1 pb-3 min-w-0">' +
+              '<div class="bg-warmwhite rounded-2xl p-4 border border-stone-200/80 shadow-card transition-all ' + (isDone ? 'opacity-65 bg-stone-50' : '') + '">' +
+                '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+                  '<span class="inline-flex items-center gap-1 text-xs font-bold text-indigoDeep bg-paper px-2.5 py-0.5 rounded-lg">' +
+                    '<i data-lucide="clock" class="w-3 h-3 text-vermilion"></i>' +
+                    escapeHtml(item.time) +
+                  '</span>' +
+                  '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ' + catClass + '">' +
+                    escapeHtml(item.category) +
+                  '</span>' +
+                '</div>' +
+                '<h3 class="text-[15px] font-bold text-indigoDeep leading-snug ' + (isDone ? 'line-through text-slate-500' : '') + '">' +
+                  escapeHtml(item.title) +
+                '</h3>' +
+                (item.note ? '<p class="mt-2 text-xs text-slate-600 leading-relaxed">' + escapeHtml(item.note) + '</p>' : '') +
+                (item.warning
+                  ? '<div class="mt-2.5 flex items-start gap-2 bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3 py-2 text-xs leading-relaxed">' +
+                      '<i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-600 flex-shrink-0 mt-0.5"></i>' +
+                      '<span class="font-medium">' + escapeHtml(item.warning) + '</span>' +
+                    '</div>'
+                  : '') +
+                '<div class="mt-3 pt-2.5 border-t border-stone-100 flex flex-wrap items-center gap-2">' +
+                  '<a href="' + getMapUrl(item.mapQuery) + '" target="_blank" rel="noopener noreferrer" ' +
+                    'class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigoDeep bg-paper hover:bg-stone-200/70 px-3 py-1.5 rounded-xl transition-colors">' +
+                    '<i data-lucide="map-pin" class="w-3.5 h-3.5 text-vermilion"></i>Google Maps' +
+                  '</a>' +
+                  (item.jumpArea
+                    ? '<button type="button" onclick="jumpToStarredIzakaya(\'' + item.jumpArea + '\')" ' +
+                        'class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 bg-goldBadge-soft hover:bg-amber-200/70 border border-amber-300 px-3 py-1.5 rounded-xl transition-colors">' +
+                        '⭐ 查看羊排居酒屋清單' +
+                      '</button>'
+                    : '') +
+                  (item.webUrl
+                    ? '<a href="' + item.webUrl + '" target="_blank" rel="noopener noreferrer" ' +
+                        'class="inline-flex items-center gap-1.5 text-xs font-semibold text-vermilion bg-vermilion-soft hover:bg-orange-100 border border-orange-200 px-3 py-1.5 rounded-xl transition-colors">' +
+                        '<i data-lucide="external-link" class="w-3.5 h-3.5"></i>' + escapeHtml(item.webLabel || '官方網站') +
+                      '</a>'
+                    : '') +
+                '</div>' +
+              '</div>' +
+              (hasAfter ? renderTransitList(item.transitsAfter) : '') +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      return (
+        '<div class="animate-fade-in">' +
+          '<div id="weather-widget-slot" class="px-4 pt-3.5">' + buildWeatherWidgetHtml() + '</div>' +
+          '<div class="sticky top-[68px] z-20 bg-cream/95 backdrop-blur-md border-b border-stone-200/80 px-4 py-3 mt-1">' +
+            '<div class="flex gap-2 overflow-x-auto no-scrollbar">' + pillsHtml + '</div>' +
+          '</div>' +
+          '<div class="px-4 pt-3.5">' +
+            '<div class="bg-warmwhite rounded-2xl p-4 border border-stone-200/80 shadow-card">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div>' +
+                  '<div class="text-[11px] font-bold text-vermilion tracking-wide">DAY ' + dayData.day + ' · 2026/' + dayData.date + '（週' + dayData.weekday + '）</div>' +
+                  '<h2 class="text-base font-bold text-indigoDeep mt-0.5">' + escapeHtml(dayData.theme) + '</h2>' +
+                '</div>' +
+                '<span class="text-[11px] font-semibold bg-paper text-slate-700 px-2.5 py-1 rounded-full flex-shrink-0">' + escapeHtml(dayData.estCost) + '</span>' +
+              '</div>' +
+              '<div class="mt-1.5 text-xs text-slate-500 flex items-center gap-1.5">' +
+                '<i data-lucide="sparkles" class="w-3.5 h-3.5 text-goldBadge flex-shrink-0"></i>' +
+                '<span>' + escapeHtml(dayData.highlight) + '</span>' +
+              '</div>' +
+              '<div class="mt-3 pt-2.5 border-t border-stone-100 flex items-center gap-3">' +
+                '<div class="flex-1 h-1.5 bg-stone-200/80 rounded-full overflow-hidden">' +
+                  '<div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width:' + pct + '%"></div>' +
+                '</div>' +
+                '<span class="text-[11px] font-semibold text-slate-500">' + doneCount + '/' + dayData.items.length + ' 完成</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="px-4 pt-4">' + timelineHtml + '</div>' +
+        '</div>'
+      );
+    }
+
+    // =========================================================================
+    // 7. TAB 2: FOOD & IZAKAYA (美食、羊排清單25間、搜尋與自訂口袋名單)
+    // =========================================================================
+
+    const FOOD_TYPE_BADGES = {
+      '居酒屋': 'bg-orange-50 text-orange-800 border-orange-200',
+      '餐廳': 'bg-amber-50 text-amber-800 border-amber-200',
+      '咖啡廳': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      '小吃甜點': 'bg-rose-50 text-rose-700 border-rose-200'
+    };
+
+    function setFoodArea(area) {
+      state.foodArea = area;
+      renderMain();
+    }
+
+    function setFoodType(type) {
+      state.foodType = type;
+      renderMain();
+    }
+
+    function handleFoodSearch(val) {
+      state.foodSearch = val;
+      const listSlot = document.getElementById('food-list-slot');
+      const countSlot = document.getElementById('food-count-slot');
+      if (listSlot && countSlot) {
+        const res = buildFoodListHtml();
+        countSlot.textContent = res.countText;
+        listSlot.innerHTML = res.html;
+        refreshIcons();
+      }
+    }
+
+    function clearFoodSearch() {
+      state.foodSearch = '';
+      renderMain();
+    }
+
+    function toggleAddFoodForm() {
+      state.showAddFoodForm = !state.showAddFoodForm;
+      renderMain();
+    }
+
+    function handleAddFood(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('food-name');
+      const areaEl = document.getElementById('food-area');
+      const typeEl = document.getElementById('food-type');
+      const descEl = document.getElementById('food-desc');
+
+      const name = nameEl ? nameEl.value.trim() : '';
+      if (!name) {
+        showToast('請輸入店家名稱');
+        return;
+      }
+
+      const newSpot = {
+        id: 'cf-' + Date.now(),
+        name: name,
+        area: areaEl ? areaEl.value : '仙台車站・西口',
+        type: typeEl ? typeEl.value : '居酒屋',
+        starred: false,
+        scheduled: '',
+        desc: (descEl && descEl.value.trim()) ? descEl.value.trim() : '自訂加入的仙台美食口袋名單。',
+        mapQuery: name + ' 仙台',
+        isCustom: true
+      };
+
+      state.customFoods.unshift(newSpot);
+      saveStorage(STORAGE_KEYS.CUSTOM_FOODS, state.customFoods);
+      state.showAddFoodForm = false;
+      showToast('已加入「' + name + '」');
+      renderMain();
+    }
+
+    function deleteCustomFood(id) {
+      state.customFoods = state.customFoods.filter(f => f.id !== id);
+      saveStorage(STORAGE_KEYS.CUSTOM_FOODS, state.customFoods);
+      showToast('已移除自訂店家');
+      renderMain();
+    }
+
+    function copyFoodNameById(id) {
+      const all = state.customFoods.concat(DEFAULT_FOODS);
+      const found = all.find(f => f.id === id);
+      if (found) copyText(found.name, '已複製「' + found.name + '」');
+    }
+
+    function renderFoodCard(item) {
+      const badgeClass = FOOD_TYPE_BADGES[item.type] || 'bg-slate-100 text-slate-700 border-slate-200';
+      return (
+        '<div class="bg-warmwhite rounded-2xl p-4 border ' + (item.starred ? 'border-amber-300/90' : 'border-stone-200/80') + ' shadow-card">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div class="flex flex-wrap items-center gap-1.5">' +
+              (item.starred
+                ? '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-goldBadge text-white shadow-sm">⭐ 羊排清單</span>'
+                : '') +
+              (item.scheduled
+                ? '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigoDeep text-amber-300">✓ ' + escapeHtml(item.scheduled) + '</span>'
+                : '') +
+              '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-paper text-slate-600">' + escapeHtml(item.area) + '</span>' +
+              '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ' + badgeClass + '">' + escapeHtml(item.type) + '</span>' +
+              (item.isCustom
+                ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">自訂</span>'
+                : '') +
+            '</div>' +
+            (item.isCustom
+              ? '<button type="button" onclick="deleteCustomFood(\'' + item.id + '\')" class="text-slate-400 hover:text-vermilion p-1 rounded-lg" title="刪除"><i data-lucide="trash-2" class="w-4 h-4"></i></button>'
+              : '') +
+          '</div>' +
+          '<h3 class="text-[15px] font-bold text-indigoDeep mt-2 leading-snug">' + escapeHtml(item.name) + '</h3>' +
+          '<p class="mt-1.5 text-xs text-slate-600 leading-relaxed">' + escapeHtml(item.desc) + '</p>' +
+          '<div class="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between">' +
+            '<a href="' + getMapUrl(item.mapQuery) + '" target="_blank" rel="noopener noreferrer" ' +
+              'class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigoDeep bg-paper hover:bg-stone-200/70 px-3 py-1.5 rounded-xl transition-colors">' +
+              '<i data-lucide="map-pin" class="w-3.5 h-3.5 text-vermilion"></i>Google Maps' +
+            '</a>' +
+            '<button type="button" onclick="copyFoodNameById(\'' + item.id + '\')" ' +
+              'class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-indigoDeep px-2.5 py-1.5 rounded-xl transition-colors">' +
+              '<i data-lucide="copy" class="w-3.5 h-3.5"></i>複製店名' +
+            '</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function buildFoodListHtml() {
+      const all = state.customFoods.concat(DEFAULT_FOODS);
+      const kw = state.foodSearch.trim().toLowerCase();
+
+      const filtered = all.filter(item => {
+        const areaOk = state.foodArea === '全部地區' || item.area === state.foodArea;
+        let typeOk = true;
+        if (state.foodType === '⭐ 羊排居酒屋清單 (25)') typeOk = Boolean(item.starred);
+        else if (state.foodType === '已排定') typeOk = Boolean(item.scheduled);
+        else if (state.foodType !== '全部') typeOk = item.type === state.foodType;
+
+        const kwOk = !kw || (item.name + ' ' + item.desc + ' ' + item.area + ' ' + item.type + ' ' + (item.scheduled || '')).toLowerCase().includes(kw);
+        return areaOk && typeOk && kwOk;
+      });
+
+      const countText = state.foodArea + ' · ' + state.foodType + (kw ? ' · 搜尋「' + state.foodSearch.trim() + '」' : '') + '（共 ' + filtered.length + ' 間）';
+
+      if (filtered.length === 0) {
+        return {
+          countText: countText,
+          html:
+            '<div class="bg-warmwhite rounded-2xl p-8 border border-dashed border-stone-300 text-center">' +
+              '<p class="text-xs font-semibold text-slate-600">此條件下找不到符合的店家</p>' +
+              '<p class="text-[11px] text-slate-400 mt-1">可以清除搜尋字詞、切換地區或新增自訂口袋名單</p>' +
+            '</div>'
+        };
+      }
+
+      if (state.foodArea === '全部地區') {
+        const grouped = FOOD_AREAS.map(ar => {
+          const items = filtered.filter(i => i.area === ar.key);
+          if (items.length === 0) return '';
+          return (
+            '<section class="space-y-3">' +
+              '<div class="flex items-center justify-between bg-paper border border-stone-200/90 rounded-2xl px-3.5 py-2.5">' +
+                '<div class="flex items-center gap-2 min-w-0">' +
+                  '<span class="w-6 h-6 rounded-lg bg-indigoDeep text-amber-300 flex items-center justify-center flex-shrink-0">' +
+                    '<i data-lucide="map-pin" class="w-3.5 h-3.5"></i>' +
+                  '</span>' +
+                  '<div class="min-w-0">' +
+                    '<h2 class="text-xs font-extrabold text-indigoDeep truncate">' + escapeHtml(ar.title) + '</h2>' +
+                    '<p class="text-[10px] text-slate-500 truncate">' + escapeHtml(ar.subtitle) + '</p>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="text-[11px] font-bold bg-warmwhite text-indigoDeep px-2.5 py-0.5 rounded-full border border-stone-200 flex-shrink-0">' + items.length + ' 間</span>' +
+              '</div>' +
+              '<div class="space-y-3">' + items.map(renderFoodCard).join('') + '</div>' +
+            '</section>'
+          );
+        }).join('');
+        return { countText: countText, html: grouped };
+      }
+
+      return {
+        countText: countText,
+        html: '<div class="space-y-3">' + filtered.map(renderFoodCard).join('') + '</div>'
+      };
+    }
+
+    function renderFoodTab() {
+      const areaList = ['全部地區', '仙台車站・西口', '仙台車站・東口', '國分町・一番町', '鹽釜・松島', '山寺・近郊'];
+      const typeList = ['全部', '⭐ 羊排居酒屋清單 (25)', '已排定', '居酒屋', '餐廳', '咖啡廳', '小吃甜點'];
+
+      const areaHtml = areaList.map(a => {
+        const active = state.foodArea === a;
+        return '<button type="button" onclick="setFoodArea(\'' + a + '\')" class="flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ' +
+          (active ? 'bg-indigoDeep text-white border-indigoDeep shadow-sm' : 'bg-warmwhite text-slate-600 border-stone-200 hover:border-stone-300') + '">' +
+          escapeHtml(a) + '</button>';
+      }).join('');
+
+      const typeHtml = typeList.map(t => {
+        const active = state.foodType === t;
+        const isStar = t.indexOf('⭐') === 0;
+        let cls = 'bg-paper text-slate-600 border-stone-200 hover:border-stone-300';
+        if (active) {
+          cls = isStar ? 'bg-goldBadge text-white border-goldBadge shadow-sm' : 'bg-vermilion text-white border-vermilion';
+        } else if (isStar) {
+          cls = 'bg-goldBadge-soft text-amber-900 border-amber-300 hover:bg-amber-100';
+        }
+        return '<button type="button" onclick="setFoodType(\'' + t + '\')" class="flex-shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold border transition-all ' + cls + '">' +
+          escapeHtml(t) + '</button>';
+      }).join('');
+
+      const res = buildFoodListHtml();
+
+      return (
+        '<div class="animate-fade-in">' +
+          '<div class="sticky top-[68px] z-20 bg-cream/95 backdrop-blur-md border-b border-stone-200/80 px-4 py-3 space-y-2">' +
+            '<div class="relative">' +
+              '<i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>' +
+              '<input type="text" value="' + escapeHtml(state.foodSearch) + '" oninput="handleFoodSearch(this.value)" ' +
+                'placeholder="搜尋店名、料理、關鍵字（如：凌晨、爐端燒、內臟）" ' +
+                'class="w-full pl-8 pr-8 py-2 text-xs bg-warmwhite border border-stone-200 rounded-xl focus:outline-none focus:border-indigoDeep" />' +
+              (state.foodSearch
+                ? '<button type="button" onclick="clearFoodSearch()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-indigoDeep p-0.5"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>'
+                : '') +
+            '</div>' +
+            '<div class="flex gap-2 overflow-x-auto no-scrollbar">' + areaHtml + '</div>' +
+            '<div class="flex gap-1.5 overflow-x-auto no-scrollbar">' + typeHtml + '</div>' +
+          '</div>' +
+
+          '<div class="px-4 pt-3.5 space-y-4">' +
+            '<div class="bg-warmwhite rounded-2xl border border-stone-200/80 shadow-card overflow-hidden">' +
+              '<button type="button" onclick="toggleAddFoodForm()" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-stone-50 transition-colors">' +
+                '<div class="flex items-center gap-2.5">' +
+                  '<div class="w-8 h-8 rounded-xl bg-vermilion-soft text-vermilion flex items-center justify-center">' +
+                    '<i data-lucide="plus-circle" class="w-4 h-4"></i>' +
+                  '</div>' +
+                  '<div>' +
+                    '<div class="text-xs font-bold text-indigoDeep">+ 新增口袋名單</div>' +
+                    '<div class="text-[11px] text-slate-500">隨時把新發現的好店存進本機清單</div>' +
+                  '</div>' +
+                '</div>' +
+                '<i data-lucide="' + (state.showAddFoodForm ? 'chevron-up' : 'chevron-down') + '" class="w-4 h-4 text-slate-400"></i>' +
+              '</button>' +
+              (state.showAddFoodForm
+                ? '<form onsubmit="handleAddFood(event)" class="px-4 pb-4 pt-2 border-t border-stone-100 space-y-3 bg-paper/60">' +
+                    '<div>' +
+                      '<label class="block text-[11px] font-semibold text-slate-600 mb-1">店家名稱 *</label>' +
+                      '<input id="food-name" type="text" required placeholder="例如：炭烤牛舌、仙台咖啡館…" class="w-full px-3 py-2 text-xs bg-warmwhite border border-stone-200 rounded-xl focus:outline-none focus:border-indigoDeep" />' +
+                    '</div>' +
+                    '<div class="grid grid-cols-2 gap-2.5">' +
+                      '<div>' +
+                        '<label class="block text-[11px] font-semibold text-slate-600 mb-1">地區</label>' +
+                        '<select id="food-area" class="w-full px-3 py-2 text-xs bg-warmwhite border border-stone-200 rounded-xl focus:outline-none focus:border-indigoDeep">' +
+                          '<option value="仙台車站・西口">仙台車站・西口</option>' +
+                          '<option value="仙台車站・東口">仙台車站・東口</option>' +
+                          '<option value="國分町・一番町">國分町・一番町</option>' +
+                          '<option value="鹽釜・松島">鹽釜・松島</option>' +
+                          '<option value="山寺・近郊">山寺・近郊</option>' +
+                        '</select>' +
+                      '</div>' +
+                      '<div>' +
+                        '<label class="block text-[11px] font-semibold text-slate-600 mb-1">類型</label>' +
+                        '<select id="food-type" class="w-full px-3 py-2 text-xs bg-warmwhite border border-stone-200 rounded-xl focus:outline-none focus:border-indigoDeep">' +
+                          '<option value="居酒屋">居酒屋</option>' +
+                          '<option value="餐廳">餐廳</option>' +
+                          '<option value="咖啡廳">咖啡廳</option>' +
+                          '<option value="小吃甜點">小吃甜點</option>' +
+                        '</select>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div>' +
+                      '<label class="block text-[11px] font-semibold text-slate-600 mb-1">備註／推薦必點</label>' +
+                      '<input id="food-desc" type="text" placeholder="例如：必點招牌串燒、營業至深夜" class="w-full px-3 py-2 text-xs bg-warmwhite border border-stone-200 rounded-xl focus:outline-none focus:border-indigoDeep" />' +
+                    '</div>' +
+                    '<button type="submit" class="w-full py-2.5 bg-indigoDeep hover:bg-indigoDeep-light text-white text-xs font-bold rounded-xl transition-colors">儲存至口袋名單</button>' +
+                  '</form>'
+                : '') +
+            '</div>' +
+
+            '<div class="px-1"><span id="food-count-slot" class="text-xs font-bold text-slate-600">' + escapeHtml(res.countText) + '</span></div>' +
+            '<div id="food-list-slot" class="space-y-5">' + res.html + '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    // =========================================================================
+    // 8. TAB 3: SPLIT BILL & CURRENCY (3人分帳與匯率換算)
+    // =========================================================================
+
+    function updateExchangeRate(val) {
+      const n = parseFloat(val);
+      if (!isNaN(n) && n > 0) {
+        state.exchangeRate = n;
+        saveStorage(STORAGE_KEYS.RATE, n);
+        convertFromJpy();
+      }
+    }
+
+    function commitExchangeRate() {
+      renderMain();
+    }
+
+    function convertFromJpy() {
+      const jEl = document.getElementById('conv-jpy');
+      const tEl = document.getElementById('conv-twd');
+      if (!jEl || !tEl) return;
+      const v = parseFloat(jEl.value);
+      tEl.value = isNaN(v) ? '' : Math.round(v * state.exchangeRate);
+    }
+
+    function convertFromTwd() {
+      const jEl = document.getElementById('conv-jpy');
+      const tEl = document.getElementById('conv-twd');
+      if (!jEl || !tEl) return;
+      const v = parseFloat(tEl.value);
+      jEl.value = isNaN(v) ? '' : Math.round(v / state.exchangeRate);
+    }
+
+    function toggleEditNames() {
+      state.editingNames = !state.editingNames;
+      renderMain();
+    }
+
+    function saveTravelerNames(e) {
+      e.preventDefault();
+      const n0 = (document.getElementById('trv-0').value || '').trim() || '旅伴A';
+      const n1 = (document.getElementById('trv-1').value || '').trim() || '旅伴B';
+      const n2 = (document.getElementById('trv-2').value || '').trim() || '旅伴C';
+      state.travelers = [n0, n1, n2];
+      saveStorage(STORAGE_KEYS.TRAVELERS, state.travelers);
+      state.editingNames = false;
+      showToast('已更新旅伴名稱');
+      renderMain();
+    }
+
+    function handleAddExpense(e) {
+      e.preventDefault();
+      const desc = (document.getElementById('exp-desc').value || '').trim();
+      const amount = parseFloat(document.getElementById('exp-amount').value);
+      const payerIndex = parseInt(document.getElementById('exp-payer').value, 10) || 0;
+
+      if (!desc || isNaN(amount) || amount <= 0) {
+        showToast('請輸入項目與日幣金額');
+        return;
+      }
+
+      state.expenses.unshift({
+        id: 'exp-' + Date.now(),
+        desc: desc,
+        amountJpy: Math.round(amount),
+        payerIndex: payerIndex
+      });
+
+      saveStorage(STORAGE_KEYS.EXPENSES, state.expenses);
+      showToast('已新增分帳項目');
+      renderMain();
+    }
+
+    function deleteExpense(id) {
+      state.expenses = state.expenses.filter(item => item.id !== id);
+      saveStorage(STORAGE_KEYS.EXPENSES, state.expenses);
+      showToast('已刪除該筆分帳');
+      renderMain();
+    }
+
+    function computeSettlements() {
+      const paid = [0, 0, 0];
+      let totalJpy = 0;
+
+      state.expenses.forEach(exp => {
+        totalJpy += exp.amountJpy;
+        if (exp.payerIndex >= 0 && exp.payerIndex < 3) {
+          paid[exp.payerIndex] += exp.amountJpy;
+        }
+      });
+
+      const share = totalJpy / 3;
+      const balances = [0, 1, 2].map(i => ({
+        name: state.travelers[i],
+        bal: paid[i] - share
+      }));
+
+      const debtors = balances.filter(b => b.bal < -0.5).map(b => ({ name: b.name, amt: -b.bal })).sort((a, b) => b.amt - a.amt);
+      const creditors = balances.filter(b => b.bal > 0.5).map(b => ({ name: b.name, amt: b.bal })).sort((a, b) => b.amt - a.amt);
+
+      const transfers = [];
+      let i = 0;
+      let j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const pay = Math.min(debtors[i].amt, creditors[j].amt);
+        if (pay >= 1) {
+          transfers.push({
+            from: debtors[i].name,
+            to: creditors[j].name,
+            jpy: Math.round(pay),
+            twd: Math.round(pay * state.exchangeRate)
+          });
+        }
+        debtors[i].amt -= pay;
+        creditors[j].amt -= pay;
+        if (debtors[i].amt < 1) i += 1;
+        if (creditors[j].amt < 1) j += 1;
+      }
+
+      return { totalJpy: totalJpy, paid: paid, transfers: transfers };
+    }
+
+    function renderSplitTab() {
+      const calc = computeSettlements();
+      const totalTwd = Math.round(calc.totalJpy * state.exchangeRate);
+      const avgJpy = Math.round(calc.totalJpy / 3);
+      const avgTwd = Math.round(avgJpy * state.exchangeRate);
+
+      const listHtml = state.expenses.length === 0
+        ? '<div class="bg-warmwhite rounded-2xl p-6 border border-dashed border-stone-300 text-center">' +
+            '<p class="text-xs font-semibold text-slate-600">尚無分帳紀錄</p>' +
+            '<p class="text-[11px] text-slate-400 mt-1">輸入項目與日幣金額，系統自動 3 人均分並計算結算轉帳</p>' +
+          '</div>'
+        : state.expenses.map(exp => {
+            const payer = state.travelers[exp.payerIndex] || '旅伴';
+            const twd = Math.round(exp.amountJpy * state.exchangeRate);
+            return (
+              '<div class="bg-warmwhite rounded-2xl p-3.5 border border-stone-200/80 shadow-card flex items-center justify-between gap-3">' +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="text-[11px] text-slate-500">' + escapeHtml(payer) + ' 先付 · 3人均分</div>' +
+                  '<div class="text-sm font-bold text-indigoDeep truncate mt-0.5">' + escapeHtml(exp.desc) + '</div>' +
+                '</div>' +
+                '<div class="text-right flex-shrink-0">' +
+                  '<div class="text-sm font-bold text-indigoDeep">¥' + exp.amountJpy.toLocaleString() + '</div>' +
+                  '<div class="text-[11px] text-slate-400">≈ NT$' + twd.toLocaleString() + '</div>' +
+                '</div>' +
+                '<button type="button" onclick="deleteExpense(\'' + exp.id + '\')" class="text-slate-300 hover:text-vermilion p-1.5 rounded-lg" title="刪除">' +
+                  '<i data-lucide="trash-2" class="w-4 h-4"></i>' +
+                '</button>' +
+              '</div>'
+            );
+          }).join('');
+
+      return (
+        '<div class="animate-fade-in px-4 pt-4 space-y-4">' +
+          '<!-- Instant JPY <-> TWD Converter -->' +
+          '<div class="bg-warmwhite rounded-2xl p-4 border border-stone-200/80 shadow-card">' +
+            '<div class="flex items-center justify-between mb-2.5">' +
+              '<div class="flex items-center gap-1.5 text-xs font-bold text-indigoDeep">' +
+                '<i data-lucide="arrow-left-right" class="w-4 h-4 text-vermilion"></i>即時匯率換算' +
+              '</div>' +
+              '<div class="flex items-center gap-1 text-[11px] text-slate-500">' +
+                '<span>1 JPY =</span>' +
+                '<input type="number" step="0.001" value="' + state.exchangeRate + '" oninput="updateExchangeRate(this.value)" onchange="commitExchangeRate()" ' +
+                  'class="w-16 px-1.5 py-0.5 text-center font-bold text-indigoDeep bg-paper rounded-lg border border-stone-200 focus:outline-none focus:border-indigoDeep" />' +
+                '<span>TWD</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-2.5">' +
+              '<div class="relative">' +
+                '<span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">¥</span>' +
+                '<input id="conv-jpy" type="number" placeholder="日幣 JPY" oninput="convertFromJpy()" class="w-full pl-7 pr-3 py-2 text-sm font-semibold bg-paper border border-stone-200 rounded-xl focus:outline-none focus:border-indigoDeep" />' +
+              '</div>' +
+              '<div class="relative">' +
+                '<span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">NT$</span>' +
+                '<input id="conv-twd" type="number" placeholder="台幣 TWD" oninput="convertFromTwd()" class="w-full pl-11 pr-3 py-2 text-sm font-semibold bg-paper border border-stone-200 rounded-xl focus:outline-none focus:border-indigoDeep" />' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<!-- Settlement Summary -->' +
+          '<div class="bg-gradient-to-br from-indigoDeep to-indigoDeep-light text-white rounded-2xl p-4 shadow-card">' +
+            '<div class="flex items-center justify-between mb-3">' +
+              '<span class="text-xs font-semibold text-amber-300">3 人公費結算總覽</span>' +
+              '<button type="button" onclick="toggleEditNames()" class="text-[11px] bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-full transition-colors flex items-center gap-1">' +
+                '<i data-lucide="users" class="w-3 h-3"></i>編輯旅伴名稱' +
+              '</button>' +
+            '</div>' +
+            (state.editingNames
+              ? '<form onsubmit="saveTravelerNames(event)" class="mb-3 p-3 bg-white/10 rounded-xl space-y-2">' +
+                  '<div class="grid grid-cols-3 gap-2">' +
+                    '<input id="trv-0" value="' + escapeHtml(state.travelers[0]) + '" class="px-2 py-1.5 text-xs text-indigoDeep font-semibold rounded-lg" />' +
+                    '<input id="trv-1" value="' + escapeHtml(state.travelers[1]) + '" class="px-2 py-1.5 text-xs text-indigoDeep font-semibold rounded-lg" />' +
+                    '<input id="trv-2" value="' + escapeHtml(state.travelers[2]) + '" class="px-2 py-1.5 text-xs text-indigoDeep font-semibold rounded-lg" />' +
+                  '</div>' +
+                  '<button type="submit" class="w-full py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-lg">儲存名稱</button>' +
+                '</form>'
+              : '') +
+            '<div class="grid grid-cols-2 gap-3 pb-3 border-b border-white/10">' +
+              '<div>' +
+                '<div class="text-[11px] text-slate-300">總花費</div>' +
+                '<div class="text-lg font-bold mt-0.5">¥' + calc.totalJpy.toLocaleString() + '</div>' +
+                '<div class="text-[11px] text-amber-300">≈ NT$' + totalTwd.toLocaleString() + '</div>' +
+              '</div>' +
+              '<div>' +
+                '<div class="text-[11px] text-slate-300">平均每人</div>' +
+                '<div class="text-lg font-bold mt-0.5">¥' + avgJpy.toLocaleString() + '</div>' +
+                '<div class="text-[11px] text-amber-300">≈ NT$' + avgTwd.toLocaleString() + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid grid-cols-3 gap-2 py-2.5 border-b border-white/10 text-center">' +
+              state.travelers.map((name, i) =>
+                '<div class="bg-white/10 rounded-xl py-1.5 px-1">' +
+                  '<div class="text-[11px] text-slate-200 truncate">' + escapeHtml(name) + ' 已墊</div>' +
+                  '<div class="text-xs font-bold mt-0.5">¥' + calc.paid[i].toLocaleString() + '</div>' +
+                '</div>'
+              ).join('') +
+            '</div>' +
+            '<div class="mt-3">' +
+              '<div class="text-[11px] font-semibold text-slate-300 mb-1.5">誰該給誰多少錢</div>' +
+              (calc.transfers.length === 0
+                ? '<div class="text-xs text-emerald-300 flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>目前帳目已平衡，無須轉帳</div>'
+                : '<div class="space-y-1.5">' + calc.transfers.map(t =>
+                    '<div class="flex items-center justify-between bg-white/10 rounded-xl px-3 py-2 text-xs">' +
+                      '<div class="flex items-center gap-1.5 font-medium">' +
+                        '<span class="text-amber-300 font-bold">' + escapeHtml(t.from) + '</span>' +
+                        '<i data-lucide="arrow-right" class="w-3.5 h-3.5 text-slate-300"></i>' +
+                        '<span class="font-bold">' + escapeHtml(t.to) + '</span>' +
+                      '</div>' +
+                      '<div><span class="font-bold">¥' + t.jpy.toLocaleString() + '</span> <span class="text-[10px] text-slate-300">(NT$' + t.twd.toLocaleString() + ')</span></div>' +
+                    '</div>'
+                  ).join('') + '</div>') +
+            '</div>' +
+          '</div>' +
+
+          '<!-- Add Expense Form -->' +
+          '<form onsubmit="handleAddExpense(event)" class="bg-warmwhite rounded-2xl p-4 border border-stone-200/80 shadow-card space-y-3">' +
+            '<h3 class="text-xs font-bold text-indigoDeep flex items-center gap-1.5">' +
+              '<i data-lucide="plus-square" class="w-4 h-4 text-vermilion"></i>新增分帳（3人均分）' +
+            '</h3>' +
+            '<div class="grid grid-cols-5 gap-2">' +
+              '<input id="exp-desc" type="text" required placeholder="項目（如：善治郎牛舌）" class="col-span-3 px-3 py-2 text-xs bg-paper border border-stone-200 rounded-xl focus:outline-none focus:border-indigoDeep" />' +
+              '<input id="exp-amount" type="number" step="any" required placeholder="日幣 ¥" class="col-span-2 px-3 py-2 text-xs bg-paper border border-stone-200 rounded-xl focus:outline-none focus:border-indigoDeep" />' +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<label class="text-xs font-semibold text-slate-600 flex-shrink-0">誰先墊付：</label>' +
+              '<select id="exp-payer" class="flex-1 px-3 py-2 text-xs bg-paper border border-stone-200 rounded-xl focus:outline-none focus:border-indigoDeep">' +
+                state.travelers.map((t, idx) => '<option value="' + idx + '">' + escapeHtml(t) + '</option>').join('') +
+              '</select>' +
+            '</div>' +
+            '<button type="submit" class="w-full py-2.5 bg-indigoDeep hover:bg-indigoDeep-light text-white text-xs font-bold rounded-xl transition-colors">加入分帳</button>' +
+          '</form>' +
+
+          '<!-- Expense List -->' +
+          '<div class="space-y-2.5">' +
+            '<h3 class="text-xs font-bold text-slate-600 px-1">消費明細（' + state.expenses.length + ' 筆）</h3>' +
+            listHtml +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    // =========================================================================
+    // 9. TAB 4: INFO & CHECKLIST (航班、飯店、預算秘訣與清單)
+    // =========================================================================
+
+    function toggleChecklist(id) {
+      state.checklist = state.checklist.map(item =>
+        item.id === id ? Object.assign({}, item, { checked: !item.checked }) : item
+      );
+      saveStorage(STORAGE_KEYS.CHECKLIST, state.checklist);
+      renderMain();
+    }
+
+    function handleAddChecklist(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-check-text');
+      const group = document.getElementById('new-check-group');
+      const text = input ? input.value.trim() : '';
+      if (!text) return;
+
+      state.checklist.push({
+        id: 'chk-' + Date.now(),
+        text: text,
+        group: group ? group.value : '行前必備',
+        checked: false,
+        isCustom: true
+      });
+      saveStorage(STORAGE_KEYS.CHECKLIST, state.checklist);
+      showToast('已新增清單項目');
+      renderMain();
+    }
+
+    function deleteChecklistItem(id) {
+      state.checklist = state.checklist.filter(i => i.id !== id);
+      saveStorage(STORAGE_KEYS.CHECKLIST, state.checklist);
+      renderMain();
+    }
+
+    function renderInfoTab() {
+      const doneCheck = state.checklist.filter(c => c.checked).length;
+
+      const renderGroup = (groupName) => {
+        const items = state.checklist.filter(c => c.group === groupName);
+        return (
+          '<div class="space-y-2">' +
+            '<div class="text-[11px] font-bold text-slate-500 px-1">' + escapeHtml(groupName) + '</div>' +
+            items.map(item =>
+              '<div class="flex items-center justify-between gap-2 bg-paper/75 border border-stone-200/80 rounded-xl px-3 py-2.5">' +
+                '<button type="button" onclick="toggleChecklist(\'' + item.id + '\')" class="flex items-center gap-2.5 flex-1 text-left">' +
+                  '<div class="w-5 h-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 transition-colors ' +
+                    (item.checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-warmwhite border-stone-300 text-transparent') + '">' +
+                    '<i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>' +
+                  '</div>' +
+                  '<span class="text-xs font-medium leading-snug ' + (item.checked ? 'line-through text-slate-400' : 'text-indigoDeep') + '">' +
+                    escapeHtml(item.text) +
+                  '</span>' +
+                '</button>' +
+                (item.isCustom
+                  ? '<button type="button" onclick="deleteChecklistItem(\'' + item.id + '\')" class="text-slate-400 hover:text-vermilion p-1"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>'
+                  : '') +
+              '</div>'
+            ).join('') +
+          '</div>'
+        );
+      };
+
+      return (
+        '<div class="animate-fade-in px-4 pt-4 space-y-4">' +
+          '<!-- Flight Card -->' +
+          '<div class="bg-warmwhite rounded-2xl p-4 border border-stone-200/80 shadow-card">' +
+            '<div class="flex items-center gap-2 mb-3">' +
+              '<div class="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center"><i data-lucide="plane" class="w-4 h-4"></i></div>' +
+              '<div>' +
+                '<h2 class="text-sm font-bold text-indigoDeep">航班資訊（台灣虎航）</h2>' +
+                '<p class="text-[11px] text-slate-500">桃園 TPE ⇄ 仙台 SDJ</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="space-y-2.5">' +
+              '<div class="bg-paper rounded-xl p-3 border border-stone-200/70 flex items-center justify-between">' +
+                '<div>' +
+                  '<span class="text-[10px] font-bold bg-indigoDeep text-white px-2 py-0.5 rounded-md">去程 12/1 (二)</span>' +
+                  '<div class="text-sm font-bold text-indigoDeep mt-1">虎航 IT254</div>' +
+                '</div>' +
+                '<div class="text-right">' +
+                  '<div class="text-xs font-bold text-vermilion">18:45 抵達仙台機場</div>' +
+                  '<div class="text-[11px] text-slate-500 mt-0.5">空港線 25 分直達仙台站</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="bg-paper rounded-xl p-3 border border-stone-200/70 flex items-center justify-between">' +
+                '<div>' +
+                  '<span class="text-[10px] font-bold bg-vermilion text-white px-2 py-0.5 rounded-md">回程 12/6 (日)</span>' +
+                  '<div class="text-sm font-bold text-indigoDeep mt-1">虎航 IT255</div>' +
+                '</div>' +
+                '<div class="text-right">' +
+                  '<div class="text-xs font-bold text-indigoDeep">19:40 仙台機場起飛</div>' +
+                  '<div class="text-[11px] text-slate-500 mt-0.5">建議 17:10–17:30 前報到</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<!-- Hotel Card -->' +
+          '<div class="bg-warmwhite rounded-2xl p-4 border border-stone-200/80 shadow-card">' +
+            '<div class="flex items-center gap-2 mb-3">' +
+              '<div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i data-lucide="building-2" class="w-4 h-4"></i></div>' +
+              '<div>' +
+                '<h2 class="text-sm font-bold text-indigoDeep">下榻飯店（5 晚連住）</h2>' +
+                '<p class="text-[11px] text-slate-500">仙台站西口步行 4 分鐘・仙台朝市旁</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="bg-paper rounded-xl p-3.5 border border-stone-200/70">' +
+              '<div class="text-sm font-bold text-indigoDeep">大和 ROYNET 飯店 仙台西口 PREMIER</div>' +
+              '<div class="text-xs font-medium text-slate-700 mt-1">ダイワロイネットホテル仙台西口 PREMIER</div>' +
+              '<div class="text-[11px] text-slate-500 mt-0.5">Daiwa Roynet Hotel Sendai-nishiguchi PREMIER</div>' +
+            '</div>' +
+            '<div class="mt-3 flex gap-2">' +
+              '<button type="button" onclick="copyText(\'ダイワロイネットホテル仙台西口 PREMIER\', \'已複製日文飯店名\')" ' +
+                'class="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-indigoDeep hover:bg-indigoDeep-light py-2.5 rounded-xl transition-colors">' +
+                '<i data-lucide="copy" class="w-3.5 h-3.5"></i>複製日文飯店名' +
+              '</button>' +
+              '<a href="' + getMapUrl('ダイワロイネットホテル仙台西口 PREMIER') + '" target="_blank" rel="noopener noreferrer" ' +
+                'class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-indigoDeep bg-paper hover:bg-stone-200/80 px-4 py-2.5 rounded-xl transition-colors">' +
+                '<i data-lucide="map-pin" class="w-3.5 h-3.5 text-vermilion"></i>地圖' +
+              '</a>' +
+            '</div>' +
+          '</div>' +
+
+          '<!-- Budget & Transport Tips Card -->' +
+          '<div class="bg-warmwhite rounded-2xl p-4 border border-stone-200/80 shadow-card">' +
+            '<div class="flex items-center gap-2 mb-3">' +
+              '<div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i data-lucide="lightbulb" class="w-4 h-4"></i></div>' +
+              '<div>' +
+                '<h2 class="text-sm font-bold text-indigoDeep">3 人交通與預算速覽</h2>' +
+                '<p class="text-[11px] text-slate-500">預估固定交通＋門票約 ¥6,500／人</p>' +
+              '</div>' +
+            '</div>' +
+            '<ul class="space-y-2 text-xs text-slate-600 leading-relaxed">' +
+              '<li class="flex items-start gap-2"><span class="text-vermilion font-bold">•</span><span><strong class="text-indigoDeep">IC 卡全程通用：</strong>JR、仙台地下鐵與仙台空港線皆可直接刷 Suica / ICOCA。</span></li>' +
+              '<li class="flex items-start gap-2"><span class="text-vermilion font-bold">•</span><span><strong class="text-indigoDeep">3 人計程車省時秘訣：</strong>Day 3 鹽釜段、Day 4 金蛇水神社段合搭計程車每人約 ¥350–¥470，省去等車時間。</span></li>' +
+              '<li class="flex items-start gap-2"><span class="text-vermilion font-bold">•</span><span><strong class="text-indigoDeep">盧普仙台一日券：</strong>Day 2 搭乘 3 段直接買一日券 ¥700 最划算。</span></li>' +
+              '<li class="flex items-start gap-2"><span class="text-vermilion font-bold">•</span><span><strong class="text-indigoDeep">現金必備：</strong>山寺入山費 ¥500 僅收現金，鹽釜水產市場與計程車也建議備妥日幣零錢。</span></li>' +
+            '</ul>' +
+          '</div>' +
+
+          '<!-- Interactive Checklist -->' +
+          '<div class="bg-warmwhite rounded-2xl p-4 border border-stone-200/80 shadow-card space-y-4">' +
+            '<div class="flex items-center gap-2">' +
+              '<div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="list-checks" class="w-4 h-4"></i></div>' +
+              '<div>' +
+                '<h2 class="text-sm font-bold text-indigoDeep">行前＆伴手禮清單</h2>' +
+                '<p class="text-[11px] text-slate-500">已完成 ' + doneCheck + ' / ' + state.checklist.length + ' 項</p>' +
+              '</div>' +
+            '</div>' +
+            renderGroup('行前必備') +
+            renderGroup('必買伴手禮') +
+            '<form onsubmit="handleAddChecklist(event)" class="pt-3 border-t border-stone-100 flex gap-2">' +
+              '<select id="new-check-group" class="px-2.5 py-2 text-xs bg-paper border border-stone-200 rounded-xl focus:outline-none focus:border-indigoDeep">' +
+                '<option value="行前必備">行前</option>' +
+                '<option value="必買伴手禮">伴手禮</option>' +
+              '</select>' +
+              '<input id="new-check-text" type="text" placeholder="新增待辦或必買項目…" class="flex-1 min-w-0 px-3 py-2 text-xs bg-paper border border-stone-200 rounded-xl focus:outline-none focus:border-indigoDeep" />' +
+              '<button type="submit" class="px-3.5 py-2 bg-indigoDeep hover:bg-indigoDeep-light text-white text-xs font-bold rounded-xl transition-colors flex-shrink-0">新增</button>' +
+            '</form>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMain();
+    });
+  </script>
+</body>
+</html>
